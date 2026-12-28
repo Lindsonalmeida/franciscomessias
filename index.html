@@ -6,7 +6,7 @@
 <title>Francisco Messias, vereador de Imperatriz</title>
 <meta name="description" content="Site do mandato do vereador Francisco Messias, em Imperatriz (MA). Veja o que ele já pediu para o seu bairro ou povoado e fale com o gabinete.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06133F">
+<meta name="theme-color" content="#F7F5F1">
 <meta property="og:title" content="Francisco Messias. Presente por Imperatriz.">
 <meta property="og:description" content="Veja o que já foi pedido para o seu bairro ou povoado e fale com o gabinete.">
 <meta property="og:type" content="website">
@@ -14,185 +14,258 @@
 @font-face{font-family:Anton;src:url(fontes/anton.woff) format("woff");font-display:swap}
 @font-face{font-family:Kau;src:url(fontes/kaushan.woff) format("woff");font-display:swap}
 @font-face{font-family:Mont;src:url(fontes/montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
-:root{--noite:#06133F;--azul:#1438B8;--laranja:#FF6A00;--vermelho:#EE2F1F;--papel:#F4F6FB;--tinta:#0B1A4A;--cinza:#505C82;--linha:#D3DAEC;--lado:max(clamp(22px,5vw,88px),calc(50vw - 680px))}
+@property --furo{syntax:"<length>";inherits:false;initial-value:0px}
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+:root{--pag:#F7F5F1;--papel:#EFEAE1;--folha:#FFFDFA;--tinta:#0E1B45;--azul:#1438B8;--laranja:#FF6A00;--cinza:#5B617A;--fio:rgb(14 27 69/.14);--e:cubic-bezier(.16,1,.3,1);--g:20px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:500 17px/1.65 Mont,system-ui,sans-serif;color:var(--tinta);background:#fff;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}a{color:inherit}
-h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(34px,4.5vw,64px)}p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
-.bt{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;min-height:56px;padding:14px 28px;border-radius:99px;font:700 16px Mont,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
-.lar{background:var(--laranja);color:var(--noite)}.lar:hover{background:#FF8A38}
-.vaz{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff}.vaz:hover{background:#fff;color:var(--noite)}
+body{font:400 17px/1.65 Mont,system-ui,sans-serif;color:var(--tinta);background:var(--pag);overflow-x:hidden}
+img,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}p,li{text-wrap:pretty}ol,ul{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:4px;border-radius:4px}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:640px){:root{--g:28px}}@media(min-width:1024px){:root{--g:40px}}
+.w{width:min(100% - 2*var(--g),1360px);margin-inline:auto}
 
-.abre{position:relative;color:#fff;overflow:hidden;height:min(100svh,57vw);min-height:640px;background:var(--azul)}
-.topo{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:16px var(--lado)}
-.topo img{width:clamp(112px,9vw,136px);height:auto}
-.topo nav{display:flex;gap:34px;align-items:center;font-weight:700;font-size:16px}
-.topo nav a:not(.bt){text-decoration:none;padding:12px 0;box-shadow:inset 0 -2px transparent;transition:box-shadow .2s}.topo nav a:not(.bt):hover{box-shadow:inset 0 -2px var(--laranja)}
-.topo .bt{min-height:46px;padding:10px 22px;font-size:15px}
-.nome{position:absolute;z-index:1;left:0;right:0;top:clamp(92px,13%,130px);text-align:center;font:400 23.6vw/1 Anton,Impact,sans-serif;letter-spacing:-.005em;white-space:nowrap}
-.nome span{display:block;line-height:1.02}
-.sobre{position:absolute;z-index:3;left:9vw;top:clamp(92px,13%,130px);margin-top:12.6vw;font:400 9.4vw/1 Kau,cursive;color:var(--laranja);transform:rotate(-6deg);letter-spacing:-.02em}
-.ele{position:absolute;z-index:2;bottom:0;left:66%;transform:translateX(-50%);height:82%;width:auto;max-width:none}
-.fx1,.fx2{position:absolute;left:0;right:0}.fx1{height:86px;bottom:32px;background:var(--laranja)}.fx2{height:32px;bottom:0;background:var(--vermelho)}
-.chao{position:absolute;z-index:4;left:var(--lado);bottom:32px;height:86px;display:flex;align-items:center;gap:24px}
-.quad{align-self:flex-start;margin-top:-16px;width:clamp(150px,14vw,200px);height:134px;background:var(--noite);color:#fff;display:flex;align-items:center;padding:0 20px;font:400 clamp(24px,2.2vw,32px)/1.1 Kau,cursive}
-.esc{border:3px solid var(--noite);color:var(--noite);font-weight:800;min-height:52px;padding:10px 24px}.esc:hover{background:var(--noite);color:#fff}
-.sob{background:var(--papel);padding:clamp(72px,8vw,124px) var(--lado)}
-.sob h2{max-width:19ch;margin-bottom:clamp(34px,4vw,60px)}.sob h2 em{font-style:normal;color:var(--azul)}
-.rot{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--azul);margin-bottom:22px}.rot:after{content:"";width:88px;height:2px;background:var(--azul)}
-.sob .g{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(20px,2.4vw,36px)}
-.sob figure{position:relative;border-radius:24px;overflow:hidden;min-height:560px;background:#cfd0d3}
-.sob figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 9%}
-.sob figure .bt{position:absolute;left:26px;bottom:26px}
-.num{background:#fff;border-radius:24px;padding:12px 32px;display:flex;flex-direction:column;justify-content:space-evenly;box-shadow:0 26px 60px -34px rgba(11,26,74,.4)}
-.num div{padding:18px 0}.num div+div{border-top:1px solid var(--linha)}.num b{display:block;font:400 clamp(46px,4.5vw,66px)/1 Anton,Impact,sans-serif;color:var(--azul)}.num span{display:block;margin-top:6px;font-weight:600;font-size:16px;line-height:1.4}
-.passos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px clamp(22px,3vw,48px);margin-top:clamp(36px,4vw,60px)}
-.passos b{display:block;font-weight:800;font-size:24px;letter-spacing:-.03em;color:var(--azul);margin-bottom:4px}.passos p{line-height:1.5}
-.sob .passos li{display:block;padding:16px 0 0;border-top:3px solid var(--azul)}
-.cid{padding:clamp(72px,8vw,124px) var(--lado);background:#fff}
-.cid h2{max-width:15ch;margin-bottom:clamp(30px,3.6vw,52px)}
-.cid .m{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:clamp(240px,31vw,430px) clamp(170px,19vw,270px);gap:14px}
-.cid figure{position:relative;border-radius:16px;overflow:hidden}.cid figure img{width:100%;height:100%;object-fit:cover}
-.cid figure:nth-child(1){grid-column:span 3}.cid figure:nth-child(4){grid-column:span 2}
-.pres{position:relative;background:var(--laranja);overflow:hidden;padding:0 var(--lado) clamp(72px,8vw,120px)}
-.pala{display:block;margin:0 calc(-1*var(--lado));text-align:center;font:400 25.4vw/1 Anton,Impact,sans-serif;color:var(--azul);white-space:nowrap;margin-top:-3.6vw}
-.pres .cima{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-top:-11.6vw}
-.pres .cima img{position:relative;z-index:2;width:min(50vw,700px);max-width:none;height:auto;margin-left:-2vw}
-.pres .cima>div{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:13vw 44% 34px 2vw;color:var(--noite)}
-.mapa{position:absolute;z-index:0;right:0;top:13.4vw;width:41%;height:calc(100% - 15.4vw);fill:var(--noite)}
-.mapa path{vector-effect:non-scaling-stroke}
-.pres .cima h2,.pres .cima p{position:relative;z-index:1}.pres .cima h2{margin-bottom:14px;font-size:clamp(32px,3.1vw,46px)}.pres .cima p{font-size:18px;font-weight:600;max-width:34ch}
-.pres .diario{position:relative;z-index:2;box-shadow:0 34px 60px -34px rgba(6,19,63,.6)}.pres .obs{color:var(--noite)}
-.vida{display:grid;grid-template-columns:1fr 1fr;background:var(--papel)}
-.vida figure{position:relative;min-height:100%;overflow:hidden;background:#cfd0d3}
-.vida figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.vida>div{padding:clamp(64px,8vw,124px) var(--lado) clamp(64px,8vw,124px) clamp(28px,6vw,96px)}
-.vida h2{margin-bottom:22px}.vida .sub{font-size:19px;color:var(--cinza);max-width:42ch;margin-bottom:38px}
-.passos{list-style:none;padding:0}
-.passos li{display:grid;grid-template-columns:104px 1fr;gap:20px;padding:17px 0;border-top:1px solid #C3CCE4;align-items:baseline}
-.passos b{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--azul)}.passos p{line-height:1.5}
+/* botão: contorno com disco laranja, a tinta cresce de dentro do disco */
+.bt{--d:38px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:5px 6px 5px 22px;overflow:hidden;border:1px solid rgb(14 27 69/.35);border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:color .4s var(--e),border-color .4s var(--e)}
+.bt:before{content:"";position:absolute;z-index:-1;right:6px;top:50%;width:var(--d);height:var(--d);margin-top:calc(var(--d)/-2);border-radius:50%;background:var(--tinta);transform:scale(0);transition:transform .65s var(--e)}
+.dc{position:relative;flex:none;display:grid;place-items:center;width:var(--d,28px);height:var(--d,28px);overflow:hidden;border-radius:50%;background:var(--laranja);color:var(--tinta)}
+.dc svg{grid-area:1/1;width:44%;transition:transform .5s var(--e)}.dc svg+svg{transform:translate(-160%,160%)}
+.bt:focus-visible{border-radius:99px}
+@media(hover:hover){.bt:hover{color:var(--pag);border-color:var(--tinta)}.bt:hover:before{transform:scale(20)}:is(.bt,.livro):hover .dc svg:first-child{transform:translate(160%,-160%)}:is(.bt,.livro):hover .dc svg+svg{transform:none}}
 
-.chamada{padding:clamp(72px,8.5vw,132px) var(--lado)}
-.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 70px;align-items:end;margin-bottom:48px}.intro p{color:var(--cinza);font-size:18px;max-width:48ch}
-.diario{display:grid;grid-template-columns:minmax(270px,350px) 1fr;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--linha),0 34px 70px -40px rgba(11,26,74,.45)}
-.lista{background:var(--noite);color:#fff;padding:26px;display:flex;flex-direction:column;gap:13px}
-.lista label{font-weight:600;font-size:15px}
-.lista input{width:100%;height:52px;border-radius:6px;border:0;padding:0 16px;font:500 16px Mont,sans-serif;color:var(--tinta);background:#fff}.lista input::placeholder{color:#5F6B92}
-.nomes{display:flex;flex-direction:column;max-height:440px;overflow:auto;margin:0 -12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
-.nomes button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;flex:none;padding:9px 14px;border:0;border-radius:6px;background:none;color:#fff;font:500 16px Mont,sans-serif;text-align:left;cursor:pointer}
-.nomes button span{font-weight:700;font-size:14px;opacity:.75;font-variant-numeric:tabular-nums}
-.nomes button:hover{background:rgba(255,255,255,.1)}.nomes button[aria-pressed=true]{background:var(--laranja);color:var(--noite);font-weight:700}.nomes button[aria-pressed=true] span{opacity:1}
-.nada{font-size:15px;padding:8px 14px}
-.folha{padding:clamp(28px,4vw,60px);background:#fff}
-.folha h3{font-size:clamp(28px,3.2vw,46px)}
-.folha .resp{color:#C9240F;font-weight:800;font-size:clamp(28px,3.2vw,46px);letter-spacing:-.035em;line-height:1.04;margin-bottom:34px}
-.folha ol{list-style:none;padding:0}
-.folha li{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--linha);align-items:baseline}
-.folha li b{font-weight:700;font-size:15px;color:var(--azul);font-variant-numeric:tabular-nums}.folha li p{font-weight:600;font-size:18px;line-height:1.45}
-.obs{margin-top:26px;font-size:15px;color:var(--cinza);max-width:76ch}
+/* ---------- abertura ---------- */
+.hero{--w:min(100cqw - 2*var(--g),1440px);position:relative;container-type:inline-size;min-height:100svh;overflow:clip}
+.hero .in{width:var(--w);margin-inline:auto}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px 6px}
+.nav .lg{grid-area:1/2}.nav .lg img{width:112px}
+.nav .st{display:none}
+.nav ul{display:flex;gap:18px}.nav li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:14.5px}
+.nav .e{grid-area:2/1/3/4}.nav .d{grid-area:2/1/3/4;justify-self:end}.nav .lo{display:none}
+.nav .ct{grid-area:1/3;justify-self:end}
+.rl{position:relative;display:inline-block;overflow:hidden;line-height:1.35}.rl>span{display:block;transition:transform .5s var(--e)}.rl>span+span{white-space:nowrap;position:absolute;inset:0;transform:translateY(100%)}
+@media(hover:hover){.nav li a:hover .rl>span:first-child{transform:translateY(-100%)}.nav li a:hover .rl>span+span{white-space:nowrap;transform:none}}
+@media(max-width:1023px){.nav .bt{gap:0;padding:4px}.nav .bt .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .bt:before{right:4px}.nav .bt{min-height:46px}}
+@media(min-width:1024px){
+.nav{height:92px;padding:0}.nav .lo{display:inline}.nav li a{font-size:15px}.nav .lg img{width:132px}.nav .e,.nav .d{display:flex;gap:clamp(24px,3vw,46px)}.nav .e{grid-area:1/1;justify-self:end;margin-right:clamp(28px,3.6vw,56px)}.nav .d{grid-area:1/3;justify-self:start;margin-left:clamp(28px,3.6vw,56px)}.nav .bt{min-height:46px;font-size:14.5px}}
+@media(min-width:1240px){.nav .st{grid-area:1/1;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--cinza)}.st i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--laranja)}.st i:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:resp 2.4s var(--e) infinite}}
+@keyframes resp{0%{opacity:.55}70%,to{opacity:0;transform:scale(3.2)}}
 
-.mand{background:var(--noite);color:#fff;padding:clamp(72px,8.5vw,132px) var(--lado)}
-.plen{display:grid;grid-template-columns:1fr minmax(0,598px);gap:clamp(34px,6vw,96px);align-items:center;margin-bottom:clamp(56px,7vw,100px)}
-.plen img{width:100%;border-radius:10px}
-.plen blockquote{font-size:clamp(28px,3.5vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.14;text-wrap:balance}
-.plen cite{display:block;font-style:normal;margin-top:22px;font-size:16px;color:#B9C6F2;max-width:42ch}
-.meus{text-align:center;margin:0 auto clamp(36px,4vw,60px)}.meus h2{color:var(--laranja);margin-bottom:12px}.meus p{font-size:20px;color:#E3EAFF}
-.aprov{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cart{background:#0F2368;border-radius:22px;padding:clamp(24px,2.3vw,34px)}.cart h3{font-size:clamp(23px,2vw,29px);margin:10px 0 14px}.cart p{color:#D5DEFC}.cart p+p{margin-top:10px}.cart strong{color:#fff;font-weight:700}
-.st{font-weight:600;font-size:15px;color:#FF9A52}
-.mais{display:flex;justify-content:center;margin-top:40px}
-.plen{margin-top:clamp(60px,7vw,110px);margin-bottom:0!important}
-.outros{padding:clamp(64px,7vw,110px) var(--lado);display:grid;grid-template-columns:1fr 1.6fr;gap:24px clamp(34px,6vw,96px)}
-.outros h3{font-size:clamp(28px,3vw,42px)}.outros ul{list-style:none;padding:0}
-.outros li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:17px 0;border-top:1px solid var(--linha);align-items:baseline}.outros li b{color:var(--azul);font-weight:700;font-size:15px;white-space:nowrap}
+.cv{display:grid;grid-template:"f" "i" "p" "l" "s"/minmax(0,1fr);row-gap:40px;padding-block:14px 48px}
+.fig{grid-area:f;position:relative;container-type:inline-size}
+.cam{display:contents}
+.nome{position:relative;font:400 24.6cqw/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.nome>span{display:block;line-height:.98;white-space:nowrap}.n1{color:var(--laranja)}.n2{color:var(--azul);font-size:29.8cqw}
+.lt{display:inline-block;clip-path:inset(.05em -.2em .05em -.2em)}.lt>span{display:inline-block}
+.dup{display:none}
+.fig:after{content:"";display:block;margin:-24cqw auto 0;width:92cqw;height:119cqw;border-radius:46cqw 46cqw 0 0;background:linear-gradient(transparent,rgb(255 160 90/.16) 40%,transparent)}
+.ele{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);width:78cqw;max-width:none;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.int{grid-area:i}.int .pp{display:flex;flex-wrap:wrap;gap:.3em .6em;font-size:14px;font-weight:600;margin-bottom:14px}.int .pp i{color:var(--laranja);font-style:normal}
+.int .h{font-weight:600;font-size:26px;line-height:1.16;letter-spacing:-.025em;margin-bottom:22px}.int .h span{display:block}
+.int hr{width:52px;height:3px;border:0;border-radius:3px;background:var(--laranja);margin-bottom:20px;transform-origin:0}
+.int .t{color:var(--cinza);font-size:16px;max-width:34ch}
+.red{grid-area:s;display:flex;flex-wrap:wrap;gap:0 12px;font-size:15px;font-weight:500}.red a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .45s var(--e)}.red a:hover{background-size:100% 1px}.red i{align-self:center;font-style:normal;color:var(--laranja)}
 
-.fale{background:var(--papel);display:grid;grid-template-columns:1.12fr 1fr;align-items:end;overflow:hidden}
-.fale figure{align-self:end}.fale figure img{width:104%;max-width:none;height:auto}
-.fale>div{position:relative;padding:clamp(64px,7.5vw,112px) var(--lado) clamp(64px,7.5vw,112px) clamp(24px,3vw,48px)}
-.fale h2{margin-bottom:16px}.fale .txt{font-size:18px;color:var(--cinza);max-width:44ch;margin-bottom:32px}
-form{display:grid;gap:18px}form label{font-weight:600;font-size:15px;display:grid;gap:7px}
-form input,form select,form textarea{width:100%;font:500 17px Mont,sans-serif;color:var(--tinta);background:#fff;border:1px solid #B9C4E0;border-radius:6px;padding:13px 15px;min-height:52px}
-form textarea{min-height:120px;resize:vertical;line-height:1.5}form input:focus,form select:focus,form textarea:focus{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul);outline:0}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:18px}.nota{font-size:14px;color:var(--cinza)}
-#aviso{font-weight:700;font-size:15px}#aviso:empty{display:none}
-footer{position:relative;background:var(--azul);color:#fff;padding:clamp(56px,5vw,80px) var(--lado) 0;display:grid;grid-template-columns:.8fr minmax(240px,1.15fr) .75fr 1.3fr;gap:0 clamp(18px,2.2vw,40px);overflow:hidden}
-footer .l{width:200px;margin-bottom:26px}.assina{font:400 clamp(36px,3.4vw,52px)/1.12 Kau,cursive;transform:rotate(-4deg);transform-origin:0 50%}
-footer .p{align-self:end;width:100%}
-.ir{display:grid;align-content:start}.ir a{font-weight:700;text-decoration:none;padding:13px 0;border-bottom:2px solid var(--laranja)}.ir a:hover{color:#FFB27A}
-.dados{font-style:normal;background:var(--noite);border-radius:20px;padding:26px;display:grid;gap:18px;align-self:start;margin-bottom:40px;font-size:15px}.dados b{display:block;font-weight:800;font-size:16px;color:#FF9A52}.dados a{text-underline-offset:4px;overflow-wrap:anywhere;font-size:clamp(12.5px,1.02vw,15px)}
-footer .r{position:relative;z-index:2;grid-column:1/-1;background:var(--noite);margin:0 calc(-1*var(--lado));padding:18px var(--lado);font-size:14px;color:#D5DEFC}
+/* livro */
+.livro{grid-area:l;min-width:0}
+.pal{display:block;position:relative;width:100%;aspect-ratio:324/207;border-radius:18px;background:radial-gradient(120% 120% at 20% 0,#F6EEE3,#EBE4D9);container-type:size;overflow:hidden;padding:0}
+.pal:focus-visible{border-radius:18px}
+.cena{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;text-align:left}
+.sb{position:absolute;bottom:9cqh;width:46cqh;height:7cqh;border-radius:50%;background:radial-gradient(closest-side,rgb(14 27 69/.34),transparent);filter:blur(4px);transition:transform .9s var(--e)}
+.vaga{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.lv{--p:9cqh;--ry:-24deg;--rx:6deg;position:relative;display:block;height:74cqh;aspect-ratio:.72;transform-style:preserve-3d;transform:translateX(0) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .9s var(--e)}
+.lv>span{position:absolute;display:block}
+.tras{inset:0;border-radius:2px 5px 5px 2px;background:color-mix(in srgb,var(--c) 78%,#000);transform:translateZ(calc(var(--p)/-2))}
+.corte{top:2%;right:0;width:var(--p);height:96%;background:repeating-linear-gradient(90deg,#F5F1EA 0 1.5px,#DDD5C8 1.5px 2.5px);transform:translateX(50%) rotateY(90deg)}
+.lomb{top:0;left:0;width:var(--p);height:100%;background:var(--l);transform:translateX(-50%) rotateY(-90deg)}
+.pg{inset:2% 3% 2% 0;padding:14% 9% 0 13%;background:linear-gradient(90deg,rgb(14 27 69/.12),transparent 14%),var(--folha);transform:translateZ(calc(var(--p)/2 - 2px));font-size:4.1cqh;line-height:1.5;color:var(--tinta)}
+.dob{inset:0;transform:translateZ(calc(var(--p)/2));transform-style:preserve-3d}
+.capa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s var(--e)}
+.fr,.vs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr{overflow:hidden;border-radius:2px 5px 5px 2px;background:var(--c);box-shadow:inset 3px 0 0 rgb(255 255 255/.3);padding:10% 9%;display:flex;flex-direction:column;justify-content:space-between}
+.fr svg{position:absolute;inset:0;width:100%;height:100%}.fr b{position:relative;font:400 11.4cqh/1.06 Anton,sans-serif;text-transform:uppercase}.fr .m{font-size:8.6cqh}.fr small{position:relative;font-size:3cqh;font-weight:700}
+.vs{display:flex;flex-direction:column;justify-content:center;gap:2.5cqh;padding:0 12%;border-radius:5px 2px 2px 5px;background:linear-gradient(270deg,rgb(14 27 69/.12),transparent 14%),var(--folha);transform:rotateY(180deg)}
+.vs small{color:var(--azul);font-size:3.6cqh;font-weight:700;line-height:1.3}.vs b{font:400 8.4cqh/1.1 Anton,sans-serif;text-transform:uppercase}
+@media(hover:hover){.pal:hover .capa{transform:rotateY(-32deg)}}
+.pal.ab .lv{transform:translateX(50%) scale(1.2)}.pal.ab .capa{transform:rotateY(-178deg)}.pal.ab .sb{transform:scaleX(2.1)}
+.leg{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14.5px;font-weight:600}.leg span:first-child{margin-right:auto}.leg .q{color:var(--cinza);font-weight:500;font-size:13.5px}.leg a{position:relative;border-radius:50%}.leg a:after{content:"";position:absolute;inset:-9px}
 
-@media (prefers-reduced-motion:no-preference){
-.ele{animation:vem .9s cubic-bezier(.2,.8,.2,1) both}@keyframes vem{from{opacity:0;transform:translate(-50%,28px)}}
-.nome{animation:sobe .7s both}.sobre{animation:ass .6s .6s both}@keyframes ass{from{opacity:0;transform:rotate(-6deg) translateX(-24px)}}@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
-.troca>*{animation:sobe .3s both}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:1240px){.ele{left:70%}}
-@media (max-width:860px){
-.topo{padding-top:14px;padding-bottom:14px}.topo nav a:not(.bt){display:none}
-.abre{height:min(100svh,206vw);min-height:640px;max-height:1060px}
-.nome{top:104px;font-size:24vw}
-.ele{left:46%;height:auto;width:112vw;bottom:auto;top:calc(104px + 25vw)}
-.faixas{position:absolute;inset:auto 0 0;height:150px;z-index:3}.fx1{height:122px;bottom:28px}.fx2{height:28px}
-.sobre{top:calc(104px + 32vw);left:auto;right:3.5vw;margin:0;font-size:14.5vw}
-.chao{height:122px;bottom:28px;right:var(--lado);gap:14px;justify-content:space-between;align-items:center}.quad{width:130px;height:150px;margin-top:0;padding:0 14px;font-size:24px}.esc{padding:10px 18px}
-.sob .g,.diario,.aprov,.plen,.outros,.fale,footer{grid-template-columns:1fr}
-.sob figure{min-height:0;aspect-ratio:1/1.12}.num{padding:8px 24px}.num div{display:grid;grid-template-columns:136px 1fr;align-items:center;gap:12px;padding:16px 0}.num span{margin:0}.num b{font-size:48px}
-.passos{grid-template-columns:1fr;gap:22px}
-.cid .m{grid-template-columns:1fr 1fr;grid-template-rows:62vw 46vw 46vw;gap:8px}.cid figure:nth-child(1),.cid figure:nth-child(4){grid-column:span 2}.cid figure:nth-child(4){order:5}.cid figure:nth-child(5){order:0}
-.cid .m{grid-template-rows:62vw 46vw 50vw 50vw}.cid figure:nth-child(5){order:6;grid-column:span 2}
-.pala{font-size:26vw;margin-top:-2vw}.pres .cima{display:flex;flex-direction:column;align-items:stretch;margin-top:-9vw}.pres .cima img{width:104vw;margin:0 calc(-1*var(--lado) - 2vw)}
-.pres .cima>div{z-index:3;margin:0 calc(-1*var(--lado)) 26px;padding:36px 40% 36px var(--lado);min-height:250px;background:var(--laranja)}.mapa{top:36px;right:var(--lado);width:33%;height:calc(100% - 72px)}
-.nomes{max-height:262px}.folha li{grid-template-columns:1fr;gap:2px}.outros li{grid-template-columns:100px 1fr;gap:12px}
-.fale figure{order:2}.fale figure img{width:100%}.fale>div{padding:60px var(--lado) 40px}
-footer{padding-top:52px}.assina{font-size:44px;margin-bottom:30px}.dados{margin:30px 0 0;align-self:auto}.dados a{font-size:15px}footer .p{width:min(84vw,400px);margin:26px auto 0;order:3}footer .r{order:4}
+/* carta */
+.carta{grid-area:p;position:relative}
+.cin{display:flex;flex-direction:column;height:100%;min-height:286px}
+.fol,.env{position:relative;display:flex;flex:1;flex-direction:column}
+.fol{padding:24px 24px 18px;border-radius:6px;background:var(--folha);box-shadow:0 18px 44px -20px rgb(14 27 69/.4);transform:rotate(-1.2deg);transition:opacity .6s var(--e),transform .75s var(--e)}
+.fol.sai{opacity:0;transform:translateY(34px) scale(.95) rotate(-1.2deg)}
+.rt{padding-right:88px;color:var(--azul);font-size:14.5px;font-weight:700;line-height:1.35}
+.car{position:absolute;top:14px;right:16px;display:grid;place-items:center;width:78px;height:78px;border:2px solid #D94E00;border-radius:50%;color:#C24400;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(12deg);opacity:.35;transition:.45s var(--e)}
+.car.ok{opacity:1}.car.ap{background:#D94E00;color:#fff;transform:scale(.86)}
+.sd{margin-top:16px;font-size:16.5px;font-weight:600}.tx1{flex:1;min-height:84px;margin-top:4px;font-size:18px;line-height:1.55;font-weight:500}
+.cur{display:inline-block;width:.5em;height:1.05em;margin-left:2px;background:var(--laranja);vertical-align:-.18em;animation:pisca 1s steps(2,jump-none) infinite}@keyframes pisca{50%{opacity:0}}
+.mt{color:var(--cinza);font-size:13.5px;font-weight:500}
+.env{align-items:center;justify-content:center;gap:16px;text-align:center}.env .rt{padding:0}.env.sai{opacity:0;transform:translateX(60%) rotate(8deg);transition:.9s cubic-bezier(.6,0,.35,1)}
+.ev{position:relative;display:block;width:min(100%,320px);aspect-ratio:1.62;border-radius:8px;background:#E6DCCB;box-shadow:0 22px 40px -22px rgb(14 27 69/.55);container-type:inline-size;perspective:900px}
+.ev>span{position:absolute}.ev .a{inset:6% 7% auto;height:86%;border-radius:3px;background:repeating-linear-gradient(transparent 0 9cqw,rgb(14 27 69/.2) 9cqw 9.6cqw) 12% 22%/62% 40% no-repeat,var(--folha);animation:desce 1.05s .2s var(--e) both}
+.ev .b,.ev .c,.ev .d{inset:0;border-radius:8px;background:#EDE5D7}.ev .b{clip-path:polygon(0 0,52% 56%,0 100%)}.ev .c{clip-path:polygon(100% 0,48% 56%,100% 100%)}.ev .d{background:#F6F0E6;clip-path:polygon(0 100%,50% 47%,100% 100%)}
+.ev .f{inset:0 0 auto;height:60%;transform-origin:top;filter:drop-shadow(0 3px 3px rgb(14 27 69/.18));animation:aba .95s 1.2s var(--e) both}.ev .f:before{content:"";position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(#DDD0BB,#E5DAC8);clip-path:polygon(0 0,100% 0,50% 100%)}
+.ev .s{top:60%;left:50%;width:17cqw;height:17cqw;margin:-8.5cqw 0 0 -8.5cqw;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9447,var(--laranja) 55%,#D94E00);box-shadow:0 3px 6px rgb(14 27 69/.3),inset 0 0 0 .9cqw rgb(255 255 255/.18);animation:sela .55s 2.25s var(--e) both}.ev .s svg{width:58%;fill:var(--folha)}
+.ev .k{right:7%;bottom:9%;width:23cqw;height:23cqw;display:grid;place-content:center;border:.5cqw solid var(--azul);border-radius:50%;color:var(--azul);font-size:3.3cqw;font-weight:700;line-height:1.3;transform:rotate(-12deg);animation:carimba .55s 2.75s var(--e) both}
+@keyframes desce{from{transform:translateY(-78%)}to{transform:translateY(6%)}}@keyframes aba{from{transform:rotateX(180deg);opacity:0}}@keyframes sela{from{transform:scale(2.2);opacity:0}}@keyframes carimba{from{transform:scale(1.7) rotate(-34deg);opacity:0}}
+
+@media(min-width:640px){.cv{grid-template:"f f" "i l" "p p" "s s"/1fr 1fr;column-gap:32px}.fig:after{height:94cqw}.ele{width:62cqw}}
+
+/* composição larga: tudo medido em --u, uma tela só */
+@media(min-width:1024px) and (min-aspect-ratio:5/4){
+.hero{display:grid;grid-template-rows:auto 1fr}
+.hero .pl{position:relative;min-height:calc(min(100cqw - 80px,1440px)*.42 + 40px)}
+.cv{--u:max(min(100cqw/1280,(100cqh - 30px)/628),100cqw/1600);--sl:max(0px,100cqh - 650*var(--u));--tp:calc(6*var(--u) + var(--sl)*.16);--t2:calc(var(--tp) + 214*var(--u));--b2:calc(var(--t2) + 177*var(--u));--ph:min(100cqh - var(--tp) - 34*var(--u),780*var(--u));--px:calc(266*var(--u));position:absolute;inset:0;display:block;padding:0;container-type:size}
+.fig{display:contents}.fig:after{display:none}
+.cam{position:absolute;inset:0;display:block;pointer-events:none}.cn{z-index:0}.cp{z-index:2}
+.cb{--m:radial-gradient(circle var(--r) at var(--x,0) var(--y,0),transparent calc(var(--r) - 1px),#000 calc(var(--r) + 1px));-webkit-mask:var(--m);mask:var(--m)}
+.pes{-webkit-mask:none;mask:none}
+.dup{display:block;--m:radial-gradient(circle var(--r) at var(--x,0) var(--y,0),#000 calc(var(--r) + 1px),transparent calc(var(--r) + 2px));-webkit-mask:var(--m);mask:var(--m)}
+.nome{position:static}.nome>span{position:absolute;line-height:1;will-change:transform}
+/* Anton em line-height 1: maiúscula começa a .064em do topo */
+.n1{left:0;top:calc(var(--tp) - .064em);font-size:calc(230*var(--u))}.n2{right:0;top:calc(var(--t2) - .064em);font-size:calc(206*var(--u))}
+.lt{clip-path:inset(.05em -.2em .05em -.2em)}
+.dup .n1{color:transparent;-webkit-text-stroke:2px var(--laranja)}.dup .n2{color:transparent;-webkit-text-stroke:2px var(--azul)}
+.ele{left:var(--px);top:auto;bottom:0;width:auto;height:var(--ph);transform:none;-webkit-mask:none;mask:none}
+.int{position:absolute;z-index:3;left:0;top:calc(var(--t2) + 22*var(--u));width:calc(290*var(--u))}
+.int .pp{font-size:max(12.5px,13*var(--u));margin-bottom:calc(14*var(--u))}.int .h{font-size:max(20px,27*var(--u));margin-bottom:calc(20*var(--u))}.int hr{margin-bottom:calc(18*var(--u))}.int .t{font-size:max(14px,15*var(--u));line-height:1.6;width:calc(238*var(--u))}
+.livro{position:absolute;z-index:1;right:0;top:var(--tp);width:calc(330*var(--u))}.pal{aspect-ratio:auto;height:calc(164*var(--u))}.leg{margin-top:calc(7*var(--u));font-size:max(12.5px,13.5*var(--u))}.leg .q{font-size:max(12px,12.5*var(--u))}.leg .dc{--d:clamp(22px,26*var(--u),28px)}
+.carta{position:absolute;z-index:1;right:0;top:calc(var(--b2) + 18*var(--u));bottom:0;left:calc(var(--px) + var(--ph)*.667 + 30*var(--u))}
+.cin{min-height:0}.fol{padding:calc(20*var(--u)) calc(26*var(--u)) calc(14*var(--u));border-radius:6px 6px 0 0}
+.ev{width:min(100%,250*var(--u),(100cqh - var(--b2) - 80*var(--u))*1.5)}
+.tx1{min-height:0;font-size:max(15px,18*var(--u))}.sd{margin-top:calc(12*var(--u));font-size:max(14px,16*var(--u))}.rt{font-size:max(13px,14*var(--u))}
+.red{position:absolute;z-index:3;left:0;bottom:calc(14*var(--u));font-size:14px}
 }
-@media (max-width:480px){.dupla{grid-template-columns:1fr}}
-.modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:8px;background:rgba(255,255,255,.12)}.modo button{min-height:46px;border:0;border-radius:6px;background:none;color:#fff;font:700 15px Mont,sans-serif;cursor:pointer}.modo button[aria-pressed=true]{background:#fff;color:var(--noite)}
-#campo{display:grid;gap:13px}#campo[hidden]{display:none}
-.folha li a,.outros li a{display:inline-block;color:var(--azul);font-size:15px;font-weight:700;text-underline-offset:4px;padding:4px 0;white-space:nowrap}.cart a{color:#FF9A52;font-weight:700;text-underline-offset:4px}
+/* cursor e estreia */
+.tem,.tem *{cursor:none!important}
+.pt{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s}.pt b,.pt i,.pt u{position:absolute;left:0;top:0;border-radius:50%}
+.pt b span{display:block;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 2px var(--pag);transition:transform .3s var(--e)}
+.pt i span{display:grid;place-items:center;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--laranja);color:var(--tinta);font:700 13px Mont;transform:scale(0);transition:transform .4s var(--e)}
+.pt u span{display:block;width:46px;height:46px;margin:-23px;border-radius:50%;border:1.5px solid var(--laranja);transform:scale(0);transition:transform .35s var(--e)}
+.pt.link b span{transform:scale(.5)}.pt.link u span{transform:none}.pt.ler b span{transform:scale(0)}.pt.ler i span{transform:none}
+.est{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#13255F,#081236);-webkit-mask:radial-gradient(circle var(--furo) at 50% 50%,transparent calc(var(--furo) - 1px),#000 var(--furo));mask:radial-gradient(circle var(--furo) at 50% 50%,transparent calc(var(--furo) - 1px),#000 var(--furo));animation:fura .85s 1.45s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes fura{to{--furo:150vmax}}
+.est svg{width:min(86vw,120svh);overflow:visible;font:400 250px Anton,sans-serif;text-anchor:middle}
+.est .o text{fill:none;stroke-width:2.5}.est .o .x{stroke:var(--laranja)}.est .o .z{stroke:var(--pag)}.est .c .x{fill:var(--laranja)}.est .c .z{fill:var(--pag)}
+.est .pena{transform-origin:0 0;animation:pena .75s .1s var(--e) both}@keyframes pena{from{transform:scaleX(0)}}
+.est .luz{animation:luz .7s .7s cubic-bezier(.76,0,.24,1) both}@keyframes luz{from{transform:translateX(-300px) scale(.09)}to{transform:translateX(500px) scale(1)}}
+/* entradas: contam a partir da classe .vai */
+@media(prefers-reduced-motion:no-preference){
+.js .hero .lt>span{transform:translateY(105%)}.js .hero .n2 .lt>span{transform:translateY(-105%)}
+.js .hero.vai .lt>span{transform:none;transition:transform 1.05s var(--e);transition-delay:calc(var(--i)*55ms + 100ms)}
+.js .cb .ele{clip-path:inset(100% 0 0 0)}.js .vai .cb .ele{clip-path:inset(0 0 0 0);transition:clip-path 1.3s .4s var(--e)}
+.js .hero :is(.nav,.livro,.red){opacity:0;transform:translateY(12px)}.js .vai :is(.nav,.livro,.red){opacity:1;transform:none;transition:opacity .9s var(--d1,0s) var(--e),transform .9s var(--d1,0s) var(--e)}.vai .livro{--d1:.6s}.vai .red{--d1:1.15s}
+.js .carta{clip-path:inset(0 0 0 100%)}.js .vai .carta{clip-path:inset(-12% -12% -14% -12%);transition:clip-path 1.15s .7s var(--e)}
+.js .int>*{opacity:0;transform:translateY(12px)}.js .int hr{transform:scaleX(0)}.js .vai .int>*{opacity:1;transform:none;transition:1s var(--e);transition-delay:calc(.75s + var(--i,0)*.1s)}
+.js .sobe{opacity:0;transform:translateY(26px)}.js .sobe.viu{opacity:1;transform:none;transition:opacity .9s var(--e),transform 1s var(--e)}
+.troca>*{animation:tr .45s var(--e) both}@keyframes tr{from{opacity:0;transform:translateY(10px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st i:after,.cur,.ev *{animation:none!important}.est,.pt{display:none}*{transition-duration:.01ms!important}}
+
+/* ---------- resto da página: um papel só, sem emenda ---------- */
+main{position:relative;overflow-x:clip;background:radial-gradient(60vw 900px at 100% 700px,rgb(255 138 56/.13),transparent 70%),radial-gradient(60vw 1000px at 0 2300px,rgb(20 56 184/.08),transparent 70%),radial-gradient(60vw 1000px at 100% 3900px,rgb(255 138 56/.12),transparent 70%),radial-gradient(70vw 1000px at 10% 5600px,rgb(20 56 184/.07),transparent 70%)}
+section{padding-block:clamp(76px,9vw,150px) 0}
+h2{font:400 clamp(46px,7.4vw,118px)/1.13 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.003em;color:var(--azul);text-wrap:balance}h2 em{font-style:normal;color:var(--laranja)}
+.ld{font-size:clamp(20px,1.9vw,27px);line-height:1.4;font-weight:500;letter-spacing:-.015em}
+a.tl,.folha a,.out a,.obs a{color:var(--azul);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
+.hi{display:grid;grid-template-columns:1.25fr 1fr;gap:0 clamp(24px,4vw,72px);align-items:end}
+.hi .ld{max-width:27ch;margin:26px 0 clamp(38px,4vw,62px)}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.8vw,44px) clamp(24px,3vw,52px)}.nm b{display:block;font:400 clamp(54px,5.8vw,92px)/1 Anton,sans-serif;color:var(--tinta)}.nm span{display:block;margin-top:8px;color:var(--cinza);line-height:1.45;max-width:25ch}
+.hi figure{position:relative}.hi figure:before{content:"";position:absolute;inset:6% -8% 0;border-radius:50% 50% 0 0;background:radial-gradient(closest-side,rgb(255 160 90/.42),transparent)}
+.hi img{position:relative;width:100%;-webkit-mask:linear-gradient(#000 74%,transparent 99%);mask:linear-gradient(#000 74%,transparent 99%)}
+.lin{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin-top:clamp(40px,5vw,76px)}
+.lin:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--laranja),rgb(255 106 0/.25) 70%,transparent)}
+.lin li{position:relative;padding-top:38px}.lin svg{position:absolute;top:0;left:-2px;width:21px;fill:var(--laranja);stroke:var(--pag);stroke-width:4;paint-order:stroke}.lin b{display:block;font-size:20px;font-weight:700;margin-bottom:4px}.lin p{font-size:15.5px;line-height:1.5;color:var(--cinza)}
+
+.pr{position:relative;overflow:clip}
+.pr .to{position:relative;display:grid;justify-items:center}
+.pr .to h2{grid-area:1/1;font-size:min(25.2vw,384px);line-height:.98;white-space:nowrap;background:linear-gradient(#FF6A00 25%,rgb(255 140 60/.28) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr .to img{grid-area:1/1;position:relative;margin-top:min(9vw,140px);width:min(66vw,820px)}
+.pn{position:relative;z-index:2;margin-top:-34px;border-radius:26px;background:var(--folha);box-shadow:0 40px 90px -46px rgb(14 27 69/.45),0 0 0 1px rgb(14 27 69/.05);display:grid;grid-template-columns:minmax(290px,370px) 1fr}
+.li{padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--fio)}
+.modo{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:var(--papel)}.modo button{min-height:44px;border-radius:99px;font-weight:600;font-size:15px;transition:.3s}.modo [aria-pressed=true]{background:var(--folha);box-shadow:0 4px 14px -6px rgb(14 27 69/.4);color:var(--azul)}
+#campo{display:grid;gap:8px}#campo[hidden]{display:none}label{font-weight:600;font-size:15px}
+input,select,textarea{width:100%;font:500 17px Mont,sans-serif;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid rgb(14 27 69/.4);border-radius:0;padding:11px 0;min-height:48px}input::placeholder{color:#6B7088}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--laranja);box-shadow:0 1.5px 0 var(--laranja)}
+.nomes{display:flex;flex-direction:column;max-height:470px;overflow:auto;margin-inline:-12px;scrollbar-width:thin;scrollbar-color:rgb(14 27 69/.25) transparent;-webkit-mask:linear-gradient(transparent,#000 14px calc(100% - 34px),transparent);mask:linear-gradient(transparent,#000 14px calc(100% - 34px),transparent);padding-block:10px 24px}
+.nomes button{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;min-height:46px;padding:8px 14px;border-radius:12px;text-align:left;font-weight:500;font-size:16px;transition:background .25s}.nomes button span{font-size:14px;font-weight:600;color:var(--cinza)}.nomes button:hover{background:rgb(20 56 184/.06)}.nomes [aria-pressed=true]{color:var(--azul);font-weight:700;background:linear-gradient(90deg,rgb(255 106 0/.2),rgb(255 106 0/.03))}.nada{padding:8px 14px;font-size:15px}
+.folha{padding:clamp(26px,4vw,62px)}.folha h3,.folha .resp{font:400 clamp(36px,4.4vw,66px)/1.1 Anton,sans-serif;text-transform:uppercase;color:var(--azul);text-wrap:balance}.folha .resp{color:var(--laranja);margin-bottom:26px}
+.folha li{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--fio);align-items:baseline}.folha li b{font-weight:600;font-size:15px;color:var(--cinza);font-variant-numeric:tabular-nums}.folha li p{font-weight:500;font-size:18px;line-height:1.45}.folha li a{display:inline-block;padding:4px 0;font-size:15px;white-space:nowrap}
+.pr .ap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.5fr;gap:12px clamp(24px,4vw,70px);margin-top:36px}.ap .ld{max-width:24ch}.obs{font-size:15px;color:var(--cinza)}
+
+.md .ld{margin-top:18px;max-width:34ch}
+.fls{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,38px);margin-top:clamp(44px,5vw,78px);align-items:start}
+.fls article{position:relative;padding:clamp(26px,2.6vw,42px);padding-top:clamp(30px,3vw,46px);border-radius:8px;background:var(--folha);box-shadow:0 34px 70px -40px rgb(14 27 69/.45),0 1px 3px rgb(14 27 69/.06);transition:transform .6s var(--e)}
+.fls article:nth-child(1){rotate:-1.3deg}.fls article:nth-child(2){rotate:.9deg;margin-top:34px}.fls article:nth-child(3){rotate:-.6deg;margin-top:8px}@media(hover:hover){.fls article:hover{transform:translateY(-8px)}}
+.fls .nn{font-weight:600;font-size:15px;color:var(--cinza);padding-right:92px;min-height:62px}.fls h3{font:400 clamp(30px,2.7vw,42px)/1.12 Anton,sans-serif;text-transform:uppercase;color:var(--azul);margin:12px 0 14px}.fls p+p{margin-top:12px}.fls .car{opacity:1;width:86px;height:86px;font-size:12.5px}.fls strong{font-weight:700}
+.fal{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(20px,3vw,50px);margin-top:clamp(64px,8vw,130px)}
+.fal img{width:100%;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 99%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 99%)}
+.fal blockquote{font:400 clamp(34px,4vw,60px)/1.22 Kau,cursive;color:var(--azul);text-wrap:balance}.fal cite{display:block;margin-top:20px;font-style:normal;color:var(--cinza);max-width:36ch}
+.out{display:grid;grid-template-columns:1fr 1.7fr;gap:26px clamp(30px,5vw,90px)}.out h3{font:400 clamp(34px,3.6vw,56px)/1.1 Anton,sans-serif;text-transform:uppercase;color:var(--azul)}.out .bt{margin-top:28px}
+.out li{display:grid;grid-template-columns:124px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--fio);align-items:baseline}.out li:first-child{border:0}.out li b{font-weight:600;color:var(--cinza);font-size:15px}.out li a{white-space:nowrap;display:inline-block;font-size:15px;margin-left:4px}
+
+.ci{overflow:clip}.ci .im{display:block;text-align:center;white-space:nowrap;font-size:min(22.2vw,410px);line-height:1.02;background:linear-gradient(rgb(20 56 184/.62),rgb(20 56 184/.2)),url(img/cidade-beira-rio.webp) 50% 58%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ci .ld{text-align:center;margin-bottom:6px}
+.pan{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin-top:clamp(-60px,-3vw,-14px)}
+.pan img{grid-row:1;width:100%;height:clamp(280px,38vw,640px);object-fit:cover;--l:linear-gradient(90deg,transparent,#000 26% 74%,transparent);--v:linear-gradient(transparent,#000 30% 72%,transparent);-webkit-mask:var(--l),var(--v);-webkit-mask-composite:source-in;mask:var(--l),var(--v);mask-composite:intersect}
+.pan img:nth-child(1){grid-column:1/6}.pan img:nth-child(2){grid-column:4/10}.pan img:nth-child(3){grid-column:8/13}
+
+.fa .gr{display:grid;grid-template-columns:1.05fr 1fr;align-items:end}
+.fa figure{margin-right:-1%;position:relative;align-self:center}.fa figure img{width:100%;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+form{position:relative;z-index:1;display:grid;gap:24px;padding:clamp(26px,3.6vw,56px);border-radius:8px;background:var(--folha);box-shadow:0 40px 90px -46px rgb(14 27 69/.45),0 1px 3px rgb(14 27 69/.06)}
+form h2{font-size:clamp(46px,5.4vw,84px)}form label{display:grid;gap:2px}.du{display:grid;grid-template-columns:1fr 1fr;gap:24px}textarea{min-height:104px;resize:vertical;line-height:1.5}form .bt{justify-self:start}.nota{font-size:14px;color:var(--cinza)}#aviso{font-weight:600;font-size:15px}#aviso:empty{display:none}
+footer{position:relative;margin-top:clamp(70px,8vw,130px);background:linear-gradient(var(--pag),#FBE6D3)}
+footer .w{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:0 clamp(24px,4vw,70px);align-items:end}
+footer .l{width:190px;margin-bottom:26px}.as{font:400 clamp(46px,5.4vw,84px)/1.1 Kau,cursive;color:var(--azul);transform:rotate(-4deg);transform-origin:0;margin-bottom:46px}
+footer .ps{width:100%;align-self:end}footer .cx{padding-bottom:46px}
+.ir{display:grid;grid-template-columns:1fr 1fr;margin-bottom:26px}.ir a{padding:11px 0;font-weight:600;text-decoration:none}.ir a:hover{color:var(--azul)}
+address{font-style:normal;font-size:15px;display:grid;gap:14px}address b{display:block;font-weight:600;color:var(--cinza);font-size:14px}address a{text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.rd{font-size:13.5px;line-height:1.6;color:#565A70;padding-bottom:26px}
+
+@media(max-width:1023px){.lin{grid-template-columns:repeat(3,1fr)}.lin:before{display:none}.fls{grid-template-columns:1fr;max-width:620px;margin-inline:auto}.fls article:nth-child(n){margin-top:0}}
+@media(max-width:860px){
+.hi,.pn,.pr .ap,.fal,.out,.fa .gr,footer .w{grid-template-columns:1fr}
+.hi figure{order:-1;width:min(86%,440px);margin:0 auto 10px}.hi .ld{max-width:none}
+.lin{grid-template-columns:1fr;gap:0;padding-left:0}.lin li{padding:0 0 24px 40px}.lin:before{display:block;left:8px;right:auto;top:8px;bottom:40px;width:2px;height:auto;background:linear-gradient(var(--laranja),rgb(255 106 0/.2))}
+.pr .to img{width:min(100vw,560px);margin-top:13vw}.pn{border-radius:20px;margin-top:-20px}.li{border-right:0;border-bottom:1px solid var(--fio)}.nomes{max-height:270px}.folha li,.out li{grid-template-columns:1fr;gap:2px}
+.pan{margin-top:-6px;grid-template-rows:repeat(3,44vw)}.pan img:nth-child(n){grid-column:1/-1;height:62vw}.pan img:nth-child(2){grid-row:2}.pan img:nth-child(3){grid-row:3}.pan{padding-bottom:18vw}.pan img{--l:linear-gradient(#000,#000)}
+.fa figure{margin:0 0 -30px}
+footer .ps{order:3;width:min(74vw,340px);margin:0 auto}footer .cx{padding-bottom:20px}.as{margin-bottom:34px}
+}
+@media(max-width:480px){.fls .car{width:76px;height:76px;font-size:11.5px}.du{grid-template-columns:1fr}}
+@media(min-width:1024px) and (max-height:720px){.carta .mt{display:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="abre">
-<div class="topo"><img src="img/logo-branca.webp" width="912" height="436" alt="Francisco Messias, vereador">
-<nav aria-label="Principal"><a href="#pedidos">Pedidos por bairro</a><a href="#historia">Sobre mim</a><a href="#mandato">Projetos</a><a class="bt lar" href="#fale">Fale comigo</a></nav></div>
-<h1 class="nome" aria-label="Francisco Messias"><span>FRANCISCO</span></h1>
-<div class="faixas"><div class="fx1"></div><div class="fx2"></div></div>
-<img class="ele" src="img/francisco-maos.webp" width="661" height="824" alt="Francisco Messias sorrindo" fetchpriority="high">
-<div class="sobre" aria-hidden="true">Messias</div>
-<div class="chao"><div class="quad">Do chão da escola!</div><a class="bt esc" href="#historia">Veja mais</a></div>
-</header>
+<header class="hero" id="topo">
+<nav class="nav in" aria-label="Principal"><p class="st"><i></i>Imperatriz, Maranhão</p><ul class="e"><li><a href="#historia"><span class="rl"><span>Sobre mim</span><span aria-hidden="true">Sobre mim</span></span></a></li><li><a href="#pedidos"><span class="rl"><span>Pedidos<span class="lo"> por bairro</span></span><span aria-hidden="true">Pedidos por bairro</span></span></a></li></ul><a class="lg" href="#topo"><img src="img/logo-azul.webp" width="857" height="413" alt="Francisco Messias, vereador"></a><ul class="d"><li><a href="#mandato"><span class="rl"><span>Projetos</span><span aria-hidden="true">Projetos</span></span></a></li><li><a href="#cidade"><span class="rl"><span>A cidade</span><span aria-hidden="true">A cidade</span></span></a></li></ul><div class="ct"><a class="bt" href="#fale"><span class="tx">Fale comigo</span><span class="dc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></nav>
+<div class="pl in"><div class="cv"><div class="fig">
+<div class="cam cn cb"><h1 class="nome" aria-label="Francisco Messias"><span class="n1" aria-hidden="true">FRANCISCO</span><span class="n2" aria-hidden="true">MESSIAS</span></h1></div>
+<div class="cam cn dup" aria-hidden="true"><div class="nome"><span class="n1">FRANCISCO</span><span class="n2">MESSIAS</span></div></div>
+<div class="cam cp cb pes"><img class="ele" src="img/francisco-sonho.webp" width="771" height="1156" alt="Francisco Messias sorrindo e olhando para o alto, com as mãos unidas" fetchpriority="high"></div></div>
+<div class="int"><p class="pp"><span>Professor</span><i>/</i><span>Gestor</span><i>/</i><span>Vereador</span></p><p class="h" style="--i:1"><span>Do chão da escola</span><span>para a Câmara</span><span>de Imperatriz.</span></p><hr style="--i:4"><p class="t" style="--i:5">Aqui você vê o que eu já pedi para o seu bairro, confere o documento e fala com o meu gabinete.</p></div>
+<div class="carta"><p class="so">Os pedidos dos bairros viram indicações, registradas na Câmara e enviadas à Prefeitura.</p><div class="cin" aria-hidden="true"></div></div>
+<div class="livro"><button class="pal" type="button" aria-expanded="false" aria-label="Abrir o livro Do chão da escola"><span class="cena" aria-hidden="true"><span class="sb"></span><span class="vaga"><span class="lv" style="--c:#F9DEC6;--l:#FF8A38"><span class="tras"></span><span class="corte"></span><span class="lomb"></span><span class="pg">Fui vendedor ambulante e vigia de escola. Depois fui professor, gestor e presidente do sindicato da educação.</span><span class="dob"><span class="capa"><span class="fr"><svg viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#F9DEC6"/><circle cx="50" cy="92" r="36" fill="#FCEBDC"/><path d="M22 92a28 28 0 0 1 56 0Z" fill="#FF8A38"/><rect y="92" width="100" height="47" fill="#F3C9A6"/><g stroke="#1438B8" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M18 122V98q16-10 32 0v24M50 122V98q16-10 32 0v24M26 122V96M34 122V94M42 122V96M58 122V96M66 122V94M74 122V96M12 122h76"/></g></svg><b>Do chão<br>da<br>escola</b><small>Francisco Messias</small></span><span class="vs"><small>Sobre mim</small><b>Abri portão antes de abrir livro</b></span></span></span></span></span></span></button><p class="so dizer" aria-live="polite"></p><p class="leg"><span>Sobre mim</span><span class="q">Escola e trabalho</span><a href="#historia" aria-label="Ir para: Do chão da escola"><span class="dc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></p><template data-rot="Sobre mim" data-tema="Escola e trabalho" data-nome="Do chão da escola" data-vai="#historia"><span class="vaga"><span class="lv" style="--c:#F9DEC6;--l:#FF8A38"><span class="tras"></span><span class="corte"></span><span class="lomb"></span><span class="pg">Fui vendedor ambulante e vigia de escola. Depois fui professor, gestor e presidente do sindicato da educação.</span><span class="dob"><span class="capa"><span class="fr"><svg viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#F9DEC6"/><circle cx="50" cy="92" r="36" fill="#FCEBDC"/><path d="M22 92a28 28 0 0 1 56 0Z" fill="#FF8A38"/><rect y="92" width="100" height="47" fill="#F3C9A6"/><g stroke="#1438B8" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M18 122V98q16-10 32 0v24M50 122V98q16-10 32 0v24M26 122V96M34 122V94M42 122V96M58 122V96M66 122V94M74 122V96M12 122h76"/></g></svg><b>Do chão<br>da<br>escola</b><small>Francisco Messias</small></span><span class="vs"><small>Sobre mim</small><b>Abri portão antes de abrir livro</b></span></span></span></span></span></template><template data-rot="Projeto aprovado" data-tema="PL 86/2025" data-nome="Transporte para quem trata câncer" data-vai="#mandato"><span class="vaga"><span class="lv" style="--c:#DCE5F7;--l:#8FA9E3"><span class="tras"></span><span class="corte"></span><span class="lomb"></span><span class="pg">Programa de apoio ao transporte gratuito para consultas, exames e tratamento, com acompanhante quando houver necessidade.</span><span class="dob"><span class="capa"><span class="fr"><svg viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#DCE5F7"/><circle cx="78" cy="68" r="12" fill="#F4F7FD"/><path d="M-4 139c20-22 60-12 56-32s-40-8-34-26" fill="none" stroke="#B3C5EC" stroke-width="13" stroke-linecap="round"/><path d="M-4 139c20-22 60-12 56-32s-40-8-34-26" fill="none" stroke="#F4F7FD" stroke-width="1.6" stroke-dasharray="4 5"/><g><rect x="50" y="86" width="40" height="22" rx="6" fill="#1438B8"/><rect x="55" y="91" width="9" height="7" rx="1.5" fill="#DCE5F7"/><rect x="67" y="91" width="9" height="7" rx="1.5" fill="#DCE5F7"/><path d="M79 91h6l3 7h-9z" fill="#DCE5F7"/><circle cx="60" cy="108" r="5" fill="#0E1B45"/><circle cx="81" cy="108" r="5" fill="#0E1B45"/></g></svg><b class=m>Transporte<br>para quem<br>trata câncer</b><small>Francisco Messias</small></span><span class="vs"><small>PL 86/2025, aprovado</small><b>O caminho do tratamento</b></span></span></span></span></span></template><template data-rot="Projeto aprovado" data-tema="PL 4/2025" data-nome="Bolsa Atleta" data-vai="#mandato"><span class="vaga"><span class="lv" style="--c:#D9E9DF;--l:#8DBB9F"><span class="tras"></span><span class="corte"></span><span class="lomb"></span><span class="pg">Autoriza a Prefeitura a criar o programa de apoio aos atletas de Imperatriz.</span><span class="dob"><span class="capa"><span class="fr"><svg viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#D9E9DF"/><g fill="none" stroke-width="7"><path d="M110 60C60 66 30 96 26 150" stroke="#FF8A38"/><path d="M110 72C70 77 43 102 39 150" stroke="#F4F8F3"/><path d="M110 84C80 88 56 108 52 150" stroke="#FF8A38"/><path d="M110 96C90 99 69 114 65 150" stroke="#F4F8F3"/><path d="M110 108C97 111 82 122 78 150" stroke="#FF8A38"/></g></svg><b>Bolsa<br>Atleta</b><small>Francisco Messias</small></span><span class="vs"><small>PL 4/2025, aprovado</small><b>18 votos a favor, nenhum contra</b></span></span></span></span></span></template><template data-rot="Pedidos por bairro" data-tema="76 indicações" data-nome="Presente nos bairros" data-vai="#pedidos"><span class="vaga"><span class="lv" style="--c:#F4E7BF;--l:#E3BE55"><span class="tras"></span><span class="corte"></span><span class="lomb"></span><span class="pg">São 76 indicações desde 2025. Procure o seu bairro e veja o que eu já pedi, com o número de cada documento.</span><span class="dob"><span class="capa"><span class="fr"><svg viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#F4E7BF"/><g transform="translate(8 58) scale(.165)"><path transform="translate(47868.4 -5131.6) scale(.1 -.1)" fill="#EBCF7E" d="M-476804,-54154l136,-64l242,-184l240,-195l128,-54l253,-49l202,68l118,-76l202,-219l114,-178l168,-151l120,-239l48,-154l-15,-145l4,-162l47,-261l125,-1l85,-75l110,16l117,-35l67,-73l83,10l251,-79l-448,669l13,98l97,153l54,224l-9,79l187,141l19,97l96,74l-30,88l-107,35l-68,92l-50,228l-107,1146l168,129l17,99l120,103l25,65l78,67l141,25l108,138l15,116l-109,-55l-79,-71l-230,222l-100,162l64,162l-217,-45l-153,151l-156,128l-70,138l-153,28l-85,131l-32,149l-61,110l-73,62l-45,-12l-50,-139l34,-90l-50,-136l-61,-81l-121,212l-123,17l-194,-43l-253,1l-144,-49l-148,41l-196,-13l-89,-63l-132,6l-201,102l-64,-141l-23,-160l-38,-62l-28,-145l6,-128l-32,-146l-102,6l-17,45l-99,3l-141,-184l-123,-22l-37,-73l-100,-87l-105,-162l-197,-141l-32,-91l-120,-120l-4,-49l-77,-41l-108,13l-93,-89l-182,97l-84,187l10,-119l-27,-104l8,-152l66,-120l172,-214l163,-104l212,7l201,24l139,49l147,5l133,-20l123,-62l109,-82l407,-209Z"/></g><g fill="#1438B8"><circle cx="38" cy="96" r="3"/><circle cx="55" cy="82" r="3"/><circle cx="60" cy="108" r="3"/><circle cx="30" cy="112" r="3"/></g><circle cx="47" cy="99" r="5" fill="#EE2F1F"/></svg><b>Presente<br>nos<br>bairros</b><small>Francisco Messias</small></span><span class="vs"><small>Pedidos à Prefeitura</small><b>31 bairros e povoados</b></span></span></span></span></span></template></div>
+<div class="red"><a href="https://www.instagram.com/eufranciscomessias/" target="_blank" rel="noopener">Instagram</a><i>/</i><a href="mailto:franciscomessiasvereador@gmail.com">E-mail</a><i>/</i><a href="https://www.camaraimperatriz.ma.gov.br/vereador/francisco-messias" target="_blank" rel="noopener">Câmara</a></div>
+</div></div><div class="pt" aria-hidden="true"><u><span></span></u><i><span>Abrir</span></i><b><span></span></b></div></header>
 <main>
-<section class="sob" id="historia"><p class="rot">Sobre mim</p><h2>Antes de votar leis, abri portão, dei aula <em>e dirigi escola</em></h2>
-<div class="g"><figure><img src="img/francisco-horizonte.webp" width="853" height="1066" alt="Francisco Messias olhando para o alto, com as mãos unidas" loading="lazy"><a class="bt lar" href="#fale">Fale comigo</a></figure>
-<div class="num"><div><b>2.257</b><span>votos em 2024, o 6º vereador mais votado da cidade</span></div><div><b>76</b><span>indicações na Câmara desde 2025</span></div><div><b>8</b><span>projetos de lei de minha autoria</span></div><div><b>2</b><span>projetos de lei aprovados</span></div></div></div>
-<ol class="passos">
-<li><b>A rua</b><p>Filho de quebradeira de coco e de lavrador, comecei cedo e fui vendedor ambulante.</p></li>
-<li><b>O portão</b><p>Trabalhei como vigia de escola.</p></li>
-<li><b>2004</b><p>Entrei na sala de aula como professor.</p></li>
-<li><b>2006</b><p>Passei a dirigir uma escola, como gestor.</p></li>
-<li><b>2015</b><p>Assumi a presidência do STEEI, o sindicato dos trabalhadores da educação de Imperatriz.</p></li>
-<li><b>2024</b><p>Fui eleito vereador de Imperatriz.</p></li></ol></section>
-<section class="pres" id="pedidos"><span class="pala" aria-hidden="true">PRESENTE</span>
-<div class="cima"><img src="img/francisco-aponta-cima.webp" width="948" height="762" alt="Francisco Messias sorrindo, de camisa branca, apontando para cima" loading="lazy"><div><svg class="mapa" viewBox="-47868.4 5131.6 504.4 513.8" role="img" aria-label="Mapa do município de Imperatriz"><path transform="scale(.1,-.1)" d="M-476804,-54154l136,-64l242,-184l240,-195l128,-54l253,-49l202,68l118,-76l202,-219l114,-178l168,-151l120,-239l48,-154l-15,-145l4,-162l47,-261l125,-1l85,-75l110,16l117,-35l67,-73l83,10l251,-79l-448,669l13,98l97,153l54,224l-9,79l187,141l19,97l96,74l-30,88l-107,35l-68,92l-50,228l-107,1146l168,129l17,99l120,103l25,65l78,67l141,25l108,138l15,116l-109,-55l-79,-71l-230,222l-100,162l64,162l-217,-45l-153,151l-156,128l-70,138l-153,28l-85,131l-32,149l-61,110l-73,62l-45,-12l-50,-139l34,-90l-50,-136l-61,-81l-121,212l-123,17l-194,-43l-253,1l-144,-49l-148,41l-196,-13l-89,-63l-132,6l-201,102l-64,-141l-23,-160l-38,-62l-28,-145l6,-128l-32,-146l-102,6l-17,45l-99,3l-141,-184l-123,-22l-37,-73l-100,-87l-105,-162l-197,-141l-32,-91l-120,-120l-4,-49l-77,-41l-108,13l-93,-89l-182,97l-84,187l10,-119l-27,-104l8,-152l66,-120l172,-214l163,-104l212,7l201,24l139,49l147,5l133,-20l123,-62l109,-82l407,-209Z"/></svg><h2>Seu bairro chama, eu respondo</h2><p>Escolha o bairro, o povoado ou o assunto e veja os pedidos que já fiz à Prefeitura, com o número de cada um para conferir na Câmara.</p></div></div>
-<div class="diario">
-<div class="lista"><div class="modo" role="group" aria-label="Ver os pedidos"><button type="button" id="mb" aria-pressed="true">Por bairro</button><button type="button" id="ma" aria-pressed="false">Por assunto</button></div>
+<section id="historia" class="w"><div class="hi"><div class="sobe"><h2>Antes de votar leis, <em>abri portão</em></h2><p class="ld">Também dei aula e dirigi escola. É desse chão que eu venho.</p>
+<div class="nm"><div><b>2.257</b><span>votos em 2024, o 6º vereador mais votado da cidade</span></div><div><b>76</b><span>indicações na Câmara desde 2025</span></div><div><b>8</b><span>projetos de lei de minha autoria</span></div><div><b>2</b><span>projetos de lei aprovados</span></div></div></div>
+<figure class="sobe"><img src="img/francisco-terno.webp" width="1253" height="1600" alt="Francisco Messias de terno azul" loading="lazy"></figure></div>
+<ol class="lin sobe"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>A rua</b><p>Filho de quebradeira de coco e de lavrador, comecei cedo e fui vendedor ambulante.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>O portão</b><p>Trabalhei como vigia de escola.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>2004</b><p>Entrei na sala de aula como professor.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>2006</b><p>Passei a dirigir uma escola, como gestor.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>2015</b><p>Assumi a presidência do STEEI, o sindicato dos trabalhadores da educação de Imperatriz.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><b>2024</b><p>Fui eleito vereador de Imperatriz.</p></li></ol></section>
+<section id="pedidos" class="pr"><div class="w"><div class="to"><h2>Presente</h2><img src="img/francisco-aponta-cima.webp" width="948" height="762" alt="Francisco Messias sorrindo, de camisa branca, apontando para cima" loading="lazy"></div>
+<div class="pn"><div class="li"><div class="modo" role="group" aria-label="Ver os pedidos"><button type="button" id="mb" aria-pressed="true">Por bairro</button><button type="button" id="ma" aria-pressed="false">Por assunto</button></div>
 <div id="campo"><label for="busca">Procure seu bairro ou povoado</label><input id="busca" type="search" placeholder="Ex.: São Félix" autocomplete="off"></div><div class="nomes" id="nomes"></div></div>
-<div class="folha"><div id="folha" class="troca" aria-live="polite"></div></div>
-</div>
-<p class="obs">Os números são de indicações registradas na Câmara Municipal. Indicação é um pedido oficial do vereador à Prefeitura. Quem executa a obra ou o serviço é a Prefeitura. Estão aqui 61 das 76 indicações. As outras 15 ainda estão com o documento indisponível no site da Câmara. Consulta feita em 28/12/2026 na <a href="https://www.camaraimperatriz.ma.gov.br/vereador/francisco-messias" target="_blank" rel="noopener">página do vereador na Câmara</a>.</p>
-</section>
-<section class="mand" id="mandato"><div class="meus"><h2>Meus projetos</h2><p>O que já passou na Câmara</p></div>
-<div class="aprov"><article class="cart"><span class="st">PL 86/2025, aprovado</span><h3>Transporte para quem trata câncer</h3><p>Cria o programa de apoio ao transporte gratuito para consultas, exames e tratamento. Pode incluir um acompanhante, quando houver necessidade comprovada.</p><p><a href="https://www.camaraimperatriz.ma.gov.br/noticia/projeto-de-lei-institui-programa-de-apoio-ao-transporte-de-pacientes-em-tratamento-de-cancer" target="_blank" rel="noopener">Ver a notícia da Câmara</a></p></article>
-<article class="cart"><span class="st">PL 4/2025, aprovado</span><h3>Bolsa Atleta</h3><p>Autoriza a Prefeitura a criar o programa de apoio aos atletas de Imperatriz. Passou com 18 votos a favor e nenhum contra.</p><p><a href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/51868.pdf" target="_blank" rel="noopener">Ver o projeto</a></p></article>
-<article class="cart"><span class="st">Projetos da Prefeitura que defendi e votei</span><h3>Ao lado de quem faz a escola</h3><p><strong>Adicional por tempo de serviço:</strong> 2% ao ano, até 50%, para os servidores.</p><p><strong>Auxiliares de magistério:</strong> reconhecidas como professoras, com jornada de 20 para 26 horas.</p></article></div>
-<div class="mais"><a class="bt vaz" href="https://www.camaraimperatriz.ma.gov.br/vereador/francisco-messias" target="_blank" rel="noopener">Ver todos na página da Câmara</a></div>
-<div class="plen"><div><blockquote>“Hoje se inicia um grande sonho para um professor.”</blockquote><cite>Na sessão solene da Câmara de Imperatriz, em 4 de fevereiro de 2025</cite></div><figure><img src="img/plenario.webp" width="598" height="398" alt="Francisco Messias no plenário da Câmara" loading="lazy"></figure></div></section>
-<section class="outros"><h3>Outros projetos que apresentei</h3><ul>
+<div class="folha"><div id="folha" class="troca" aria-live="polite"></div></div></div>
+<div class="ap"><p class="ld">Seu bairro chama, eu respondo. Cada pedido tem número para você conferir na Câmara.</p><p class="obs">Os números são de indicações registradas na Câmara Municipal. Indicação é um pedido oficial do vereador à Prefeitura. Quem executa a obra ou o serviço é a Prefeitura. Estão aqui 61 das 76 indicações. As outras 15 ainda estão com o documento indisponível no site da Câmara. Consulta feita em 28/12/2026 na <a href="https://www.camaraimperatriz.ma.gov.br/vereador/francisco-messias" target="_blank" rel="noopener">página do vereador na Câmara</a>.</p></div></div></section>
+<section id="mandato" class="w md"><div class="sobe"><h2>O que já <em>passou na Câmara</em></h2></div>
+<div class="fls"><article class="sobe"><span class="car" aria-hidden="true">Aprovado</span><p class="nn">PL 86/2025, aprovado</p><h3>Transporte para quem trata câncer</h3><p>Cria o programa de apoio ao transporte gratuito para consultas, exames e tratamento. Pode incluir um acompanhante, quando houver necessidade comprovada.</p><p><a class="tl" href="https://www.camaraimperatriz.ma.gov.br/noticia/projeto-de-lei-institui-programa-de-apoio-ao-transporte-de-pacientes-em-tratamento-de-cancer" target="_blank" rel="noopener">Ver a notícia da Câmara</a></p></article>
+<article class="sobe"><span class="car" aria-hidden="true">18 a 0</span><p class="nn">PL 4/2025, aprovado</p><h3>Bolsa Atleta</h3><p>Autoriza a Prefeitura a criar o programa de apoio aos atletas de Imperatriz. Passou com 18 votos a favor e nenhum contra.</p><p><a class="tl" href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/51868.pdf" target="_blank" rel="noopener">Ver o projeto</a></p></article>
+<article class="sobe"><p class="nn" style="padding:0">Projetos da Prefeitura que defendi e votei</p><h3>Ao lado de quem faz a escola</h3><p><strong>Adicional por tempo de serviço:</strong> 2% ao ano, até 50%, para os servidores.</p><p><strong>Auxiliares de magistério:</strong> reconhecidas como professoras, com jornada de 20 para 26 horas.</p></article></div>
+<div class="fal sobe"><img src="img/plenario.webp" width="598" height="398" alt="Francisco Messias no plenário da Câmara" loading="lazy"><div><blockquote>“Hoje se inicia um grande sonho para um professor.”</blockquote><cite>Na sessão solene da Câmara de Imperatriz, em 4 de fevereiro de 2025</cite></div></div></section>
+<section class="w out"><div class="sobe"><h3>Outros projetos que apresentei</h3><a class="bt" href="https://www.camaraimperatriz.ma.gov.br/vereador/francisco-messias" target="_blank" rel="noopener"><span class="tx">Ver todos na Câmara</span><span class="dc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div><ul class="sobe">
 <li><b>PL 37/2025</b><span>Botões de pânico comunitários para mulheres em situação de violência doméstica <a href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/51644.pdf" target="_blank" rel="noopener">Ver o projeto</a></span></li>
 <li><b>PL 106/2025</b><span>Sinal sonoro suave no lugar das sirenes nas escolas municipais <a href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/55212.pdf" target="_blank" rel="noopener">Ver o projeto</a></span></li>
 <li><b>PL 52/2025</b><span>Programa Imperatriz em Movimento, de apoio aos grupos de corrida de rua <a href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/65937.pdf" target="_blank" rel="noopener">Ver o projeto</a></span></li>
@@ -201,20 +274,15 @@ footer{padding-top:52px}.assina{font-size:44px;margin-bottom:30px}.dados{margin:
 <li><b>PL 59/2025</b><span>Nome da professora Iolanda Eulina de Souza Cortez para a nova escola de educação infantil do Parque Imperial <a href="https://www.camaraimperatriz.ma.gov.br/upload/projetos_leis/15766.pdf" target="_blank" rel="noopener">Ver o projeto</a></span></li>
 <li><b>Moção</b><span>Nº 2/2025: aplauso a dois policiais militares do 3º Batalhão de Imperatriz</span></li>
 </ul></section>
-<section class="cid"><h2>A cidade que eu represento</h2><div class="m">
-<figure><img src="img/cidade-letreiro.webp" alt="Letreiro Imperatriz iluminado de azul na Beira-Rio" loading="lazy"></figure>
-<figure><img src="img/cidade-santa-teresa.webp" alt="Igreja de Santa Teresa d’Ávila, em Imperatriz" loading="lazy"></figure>
-<figure><img src="img/cidade-foguete.webp" alt="Brinquedo em forma de foguete na Beira-Rio" loading="lazy"></figure>
-<figure><img src="img/cidade-ponte.webp" alt="Ponte sobre o rio Tocantins, em Imperatriz" loading="lazy"></figure>
-<figure><img src="img/cidade-beira-rio.webp" alt="Lagoa na Beira-Rio, em Imperatriz" loading="lazy"></figure></div></section>
-<section class="fale" id="fale"><figure><img src="img/francisco-aponta-lado.webp" width="983" height="695" alt="Francisco Messias sorrindo, de camisa amarela, apontando para o formulário" loading="lazy"></figure>
-<div><h2>Fale comigo</h2><p class="txt">Conte o que está faltando na sua rua, na sua escola ou no seu posto de saúde.</p><form id="form"><div class="dupla"><label>Seu nome<input name="nome" autocomplete="name" required></label><label>Bairro ou povoado<input name="bairro" id="fbairro" required></label></div>
+<section id="cidade" class="ci"><p class="ld">A cidade que eu represento</p><h2 class="im">Imperatriz</h2><div class="pan"><img src="img/cidade-ponte.webp" width="1000" height="750" alt="Ponte sobre o rio Tocantins, em Imperatriz" loading="lazy"><img src="img/cidade-santa-teresa.webp" width="1000" height="666" alt="Igreja de Santa Teresa d’Ávila, em Imperatriz" loading="lazy"><img src="img/cidade-foguete.webp" width="1000" height="666" alt="Brinquedo em forma de foguete na Beira-Rio" loading="lazy"></div></section>
+<section id="fale" class="fa"><div class="w gr"><figure><img src="img/francisco-aponta-lado.webp" width="983" height="695" alt="Francisco Messias sorrindo, de camisa amarela, apontando para o formulário" loading="lazy"></figure>
+<form id="form"><h2>Fale <em>comigo</em></h2><p>Conte o que está faltando na sua rua, na sua escola ou no seu posto de saúde.</p><div class="du"><label>Seu nome<input name="nome" autocomplete="name" required></label><label>Bairro ou povoado<input name="bairro" id="fbairro" required></label></div>
 <label>Assunto<select name="assunto"><option>Rua e asfalto</option><option>Escola e creche</option><option>Saúde</option><option>Esporte e lazer</option><option>Segurança</option><option>Outro assunto</option></select></label>
 <label>O que está acontecendo?<textarea name="msg" required></textarea></label>
-<button class="bt lar" type="submit">Escrever para o gabinete</button><p id="aviso" role="status"></p>
-<p class="nota">O botão abre o seu e-mail com a mensagem pronta, e você confere antes de enviar. Este site não guarda os seus dados.</p></form></div></section>
+<button class="bt" type="submit"><span class="tx">Escrever para o gabinete</span><span class="dc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><p id="aviso" role="status"></p><p class="nota">O botão abre o seu e-mail com a mensagem pronta, e você confere antes de enviar. Este site não guarda os seus dados.</p></form></div></section>
 </main>
-<footer><div><img class="l" src="img/logo-branca.webp" width="912" height="436" alt="Francisco Messias, vereador" loading="lazy"><p class="assina">Do chão<br>da escola.</p></div><img class="p" src="img/francisco-presente.webp" width="837" height="1172" alt="Francisco Messias de braço erguido" loading="lazy"><nav class="ir" aria-label="Rodapé"><a href="#historia">Sobre mim</a><a href="#pedidos">Pedidos por bairro</a><a href="#mandato">Meus projetos</a><a href="#fale">Fale comigo</a></nav><address class="dados"><div><b>Gabinete</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Urbano+Santos+671+Ju%C3%A7ara+Imperatriz+MA" target="_blank" rel="noopener">Rua Urbano Santos, 671, Juçara, entre a Rua Ceará e a Rua Rio Grande</a></div><div><b>E-mail</b><a href="mailto:franciscomessiasvereador@gmail.com">franciscomessiasvereador@gmail.com</a></div><div><b>Instagram</b><a href="https://www.instagram.com/eufranciscomessias/" target="_blank" rel="noopener">@eufranciscomessias</a></div></address><p class="r">Site do mandato do vereador Francisco Messias (PDT), Câmara Municipal de Imperatriz, Maranhão. Fontes: Câmara Municipal de Imperatriz e TSE. Fotos: arquivo do mandato, Câmara Municipal, Jhonatha Conection/MTur Destinos e Etore Santos.</p></footer>
+<footer><div class="w"><div class="cx"><img class="l" src="img/logo-azul.webp" width="857" height="413" alt="Francisco Messias, vereador" loading="lazy"><p class="as">Do chão<br>da escola.</p><p class="rd">Site do mandato do vereador Francisco Messias (PDT), Câmara Municipal de Imperatriz, Maranhão. Fontes: Câmara Municipal de Imperatriz e TSE. Fotos: arquivo do mandato, Câmara Municipal, Jhonatha Conection/MTur Destinos e Etore Santos.</p></div><img class="ps" src="img/francisco-presente.webp" width="837" height="1172" alt="Francisco Messias de braço erguido" loading="lazy">
+<div class="cx"><nav class="ir" aria-label="Rodapé"><a href="#historia">Sobre mim</a><a href="#pedidos">Pedidos por bairro</a><a href="#mandato">Projetos</a><a href="#fale">Fale comigo</a></nav><address><div><b>Gabinete</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Urbano+Santos+671+Ju%C3%A7ara+Imperatriz+MA" target="_blank" rel="noopener">Rua Urbano Santos, 671, Juçara, entre a Rua Ceará e a Rua Rio Grande</a></div><div><b>E-mail</b><a href="mailto:franciscomessiasvereador@gmail.com">franciscomessiasvereador@gmail.com</a></div><div><b>Instagram</b><a href="https://www.instagram.com/eufranciscomessias/" target="_blank" rel="noopener">@eufranciscomessias</a></div></address></div></div></footer>
 <script>
 const L={"Alto Bonito":[["737/2025","Drenagem profunda e asfalto em toda a Avenida Liberdade"]],"Cacauzinho":[["185/2025","Piçarra na via principal do povoado"]],"Cafeteira":[["737/2025","Drenagem profunda e asfalto em toda a Avenida Liberdade"]],"Centro Novo":[["218/2025","Reforma e ampliação do posto de saúde (UBS)"],["62/2026","Inclusão no mutirão de reforma dos postos de saúde da zona rural"],["210/2026","Asfalto na Avenida Bayma Júnior, no trecho que liga Lagoa Verde a Centro Novo"]],"Conjunto Planalto":[["127/2026","Asfalto ou bloquete nas ruas Dom Marcelino, C, Zulmira Logrado e Frei Caneca"]],"Coquelândia":[["674/2025","Retomada da obra do campo de futebol"],["62/2026","Reforma do posto de saúde (UBS)"],["112/2026","Novo pedido para retomar a obra do campo de futebol"]],"Estrada do Arroz":[["135/2025","Ambulância do SAMU disponível em tempo integral para a região"]],"Imigrantes":[["368/2025","Asfalto em trecho da Rua 5, entre as ruas Rui Barbosa e Silvino Santos"]],"Itamar Guará":[["942/2025","Cobertura para o pátio da Escola Municipal Maria Evangelista"]],"KM 1.700":[["92/2025","Reforma da quadra poliesportiva Raimunda Silva"],["93/2025","Construção de um campo de futebol"],["94/2025","Asfalto ou bloquete na Rua da Igreja"],["62/2026","Reforma do posto de saúde (UBS)"],["200/2026","Asfalto ou bloquete nas ruas, a começar pela Rua da Igreja"]],"Lagoa Verde":[["211/2025","Cobertura e revitalização da quadra, com nova iluminação e piso"],["223/2025","Implantação de um Centro de Referência de Assistência Social (CRAS)"],["112/2026","Retomada da obra do campo de futebol"],["210/2026","Asfalto na Avenida Bayma Júnior, no trecho que liga Lagoa Verde a Centro Novo"]],"Lagoinha":[["357/2025","Piçarra na Estrada São João, a Rua do Campo"]],"Lagoinha (Bebedouro)":[["374/2025","Reativação, reforma e ampliação da Escola Municipal São José da Providência"]],"Olho D’Água dos Martins":[["62/2026","Reforma do posto de saúde (UBS)"]],"Parque Alvorada I":[["182/2026","Recuperação das ruas Dois e Três, entre a Rua Santos Dumont e a Avenida Imperatriz"]],"Parque Amazonas":[["737/2025","Drenagem profunda e asfalto em toda a Avenida Liberdade"]],"Parque das Palmeiras":[["397/2025","Uso do antigo prédio da Justiça do Trabalho para uma creche ou um posto de saúde"]],"Parque das Palmeiras II":[["209/2025","Asfalto com sarjeta ou bloquete nas ruas do bairro"]],"Parque Santa Lúcia":[["841/2025","Reforma da Escola Municipal Madalena de Canossa: banheiros, parte hidráulica, pátio, quadras e segurança"]],"Petrolina":[["183/2025","Bloquete nas ruas Tocantins e Piauí"],["186/2025","Reativação do posto policial"],["554/2025","Campo de futebol com iluminação em LED"],["62/2026","Reforma do posto de saúde (UBS)"]],"Residencial Sebastião Régis":[["842/2025","Limpeza das galerias e desentupimento dos bueiros da Rua Existente II"]],"Riacho do Meio":[["219/2025","Recuperação e piçarra na estrada que liga a BR-010 ao povoado"],["220/2025","Reforma e ampliação da Escola Municipal Bernardo Sayão"]],"São Félix":[["27/2025","Construção de um posto de saúde (UBS) no povoado"],["188/2025","Construção de uma praça pública"],["189/2025","Construção de creche"],["358/2025","Piçarra, bloquete ou asfalto na Rua São Francisco, no sentido da caixa d’água"],["120/2026","Novo pedido de construção do posto de saúde (UBS)"],["187/2026","Reforma do prédio do Serviço de Convivência"]],"São José da Matança":[["987/2025","Construção de um campo de futebol"],["181/2026","Recuperação da estrada vicinal que liga o povoado à Estrada do Arroz"]],"Vila Conceição II":[["120/2025","Reforma e reativação do posto de saúde (UBS)"],["190/2025","Reforma da Escola Municipal Senhor Jesus"]],"Vila Independência":[["226/2025","Reforma e ampliação da quadra da Escola Municipal Pedro Abreu"],["673/2025","Construção de uma creche ao lado da Escola Pedro Abreu"]],"Vila Ipiranga":[["737/2025","Drenagem profunda e asfalto em toda a Avenida Liberdade"]],"Vila João Castelo":[["191/2025","Reforma e ampliação da Creche Cantinho do Saber"]],"Vila Redenção I":[["225/2025","Recapeamento ou asfalto com sarjetas em toda a Rua Projetada A"]],"Vila Redenção II":[["410/2025","Galeria, drenagem profunda e bloquete na entrada da Rua Santa Cecília"]],"Vila Vitória":[["545/2025","Reforma da Escola Municipal José de Queiroz"]],"Cidade toda":[["124/2025","Asfalto na Rua Alagoas"],["184/2025","Padronização das paradas de ônibus"],["208/2025","Bloquete na Rua Itumbiara"],["384/2025","Programa Ruas de Lazer também nos bairros periféricos e povoados"],["407/2025","Três cuidadores para o Lar São Francisco, que acolhe pessoas idosas"],["501/2025","Plano de cargos e carreira para os profissionais não docentes da educação"],["505/2025","Apoio e segurança no trânsito para os treinos do grupo de corrida Bora Correr"],["539/2025","Ampliação da jornada dos professores de 20 para 26 horas semanais"],["566/2025","Realização de concurso público municipal"],["568/2025","Cobertura e bloquete para criar o pátio da EMEI Maria Luiza Coelho Brandão"],["583/2025","Equivalência de vencimento-base para merendeiras, zeladores e vigias da educação"],["846/2025","Ponto pelo celular para os agentes comunitários de saúde"],["51/2026","Mutirão de cirurgias de adenoide"],["106/2026","Recuperação da ciclovia da Avenida Pedro Neiva de Santana"],["140/2026","Seleção e convocação de monitores escolares"],["153/2026","Auxiliares de magistério reconhecidas no grupo do magistério público"]]},T={"Ruas e estradas":[["94/2025","Asfalto ou bloquete na Rua da Igreja (KM 1.700)"],["124/2025","Asfalto na Rua Alagoas"],["183/2025","Bloquete nas ruas Tocantins e Piauí (Petrolina)"],["185/2025","Piçarra na via principal do povoado (Cacauzinho)"],["208/2025","Bloquete na Rua Itumbiara"],["209/2025","Asfalto com sarjeta ou bloquete nas ruas do bairro (Parque das Palmeiras II)"],["219/2025","Recuperação e piçarra na estrada que liga a BR-010 ao povoado (Riacho do Meio)"],["225/2025","Recapeamento ou asfalto com sarjetas em toda a Rua Projetada A (Vila Redenção I)"],["357/2025","Piçarra na Estrada São João, a Rua do Campo (Lagoinha)"],["358/2025","Piçarra, bloquete ou asfalto na Rua São Francisco, no sentido da caixa d’água (São Félix)"],["368/2025","Asfalto em trecho da Rua 5, entre as ruas Rui Barbosa e Silvino Santos (Imigrantes)"],["410/2025","Galeria, drenagem profunda e bloquete na entrada da Rua Santa Cecília (Vila Redenção II)"],["737/2025","Drenagem profunda e asfalto em toda a Avenida Liberdade (Alto Bonito, Cafeteira, Parque Amazonas, Vila Ipiranga)"],["842/2025","Limpeza das galerias e desentupimento dos bueiros da Rua Existente II (Residencial Sebastião Régis)"],["106/2026","Recuperação da ciclovia da Avenida Pedro Neiva de Santana"],["127/2026","Asfalto ou bloquete nas ruas Dom Marcelino, C, Zulmira Logrado e Frei Caneca (Conjunto Planalto)"],["181/2026","Recuperação da estrada vicinal que liga o povoado à Estrada do Arroz (São José da Matança)"],["182/2026","Recuperação das ruas Dois e Três, entre a Rua Santos Dumont e a Avenida Imperatriz (Parque Alvorada I)"],["200/2026","Asfalto ou bloquete nas ruas, a começar pela Rua da Igreja (KM 1.700)"],["210/2026","Asfalto na Avenida Bayma Júnior, no trecho que liga Lagoa Verde a Centro Novo (Centro Novo, Lagoa Verde)"]],"Escolas e creches":[["189/2025","Construção de creche (São Félix)"],["190/2025","Reforma da Escola Municipal Senhor Jesus (Vila Conceição II)"],["191/2025","Reforma e ampliação da Creche Cantinho do Saber (Vila João Castelo)"],["220/2025","Reforma e ampliação da Escola Municipal Bernardo Sayão (Riacho do Meio)"],["226/2025","Reforma e ampliação da quadra da Escola Municipal Pedro Abreu (Vila Independência)"],["374/2025","Reativação, reforma e ampliação da Escola Municipal São José da Providência (Lagoinha (Bebedouro))"],["545/2025","Reforma da Escola Municipal José de Queiroz (Vila Vitória)"],["568/2025","Cobertura e bloquete para criar o pátio da EMEI Maria Luiza Coelho Brandão"],["673/2025","Construção de uma creche ao lado da Escola Pedro Abreu (Vila Independência)"],["841/2025","Reforma da Escola Municipal Madalena de Canossa: banheiros, parte hidráulica, pátio, quadras e segurança (Parque Santa Lúcia)"],["942/2025","Cobertura para o pátio da Escola Municipal Maria Evangelista (Itamar Guará)"],["140/2026","Seleção e convocação de monitores escolares"]],"Saúde":[["27/2025","Construção de um posto de saúde (UBS) no povoado (São Félix)"],["120/2025","Reforma e reativação do posto de saúde (UBS) (Vila Conceição II)"],["135/2025","Ambulância do SAMU disponível em tempo integral para a região (Estrada do Arroz)"],["218/2025","Reforma e ampliação do posto de saúde (UBS) (Centro Novo)"],["397/2025","Uso do antigo prédio da Justiça do Trabalho para uma creche ou um posto de saúde (Parque das Palmeiras)"],["407/2025","Três cuidadores para o Lar São Francisco, que acolhe pessoas idosas"],["51/2026","Mutirão de cirurgias de adenoide"],["62/2026","Inclusão no mutirão de reforma dos postos de saúde da zona rural (Centro Novo, Coquelândia, KM 1.700, Olho D’Água dos Martins, Petrolina)"],["120/2026","Novo pedido de construção do posto de saúde (UBS) (São Félix)"]],"Esporte e lazer":[["92/2025","Reforma da quadra poliesportiva Raimunda Silva (KM 1.700)"],["93/2025","Construção de um campo de futebol (KM 1.700)"],["188/2025","Construção de uma praça pública (São Félix)"],["211/2025","Cobertura e revitalização da quadra, com nova iluminação e piso (Lagoa Verde)"],["384/2025","Programa Ruas de Lazer também nos bairros periféricos e povoados"],["505/2025","Apoio e segurança no trânsito para os treinos do grupo de corrida Bora Correr"],["554/2025","Campo de futebol com iluminação em LED (Petrolina)"],["674/2025","Retomada da obra do campo de futebol (Coquelândia)"],["987/2025","Construção de um campo de futebol (São José da Matança)"],["112/2026","Novo pedido para retomar a obra do campo de futebol (Coquelândia, Lagoa Verde)"]],"Servidores e serviços":[["184/2025","Padronização das paradas de ônibus"],["186/2025","Reativação do posto policial (Petrolina)"],["223/2025","Implantação de um Centro de Referência de Assistência Social (CRAS) (Lagoa Verde)"],["501/2025","Plano de cargos e carreira para os profissionais não docentes da educação"],["539/2025","Ampliação da jornada dos professores de 20 para 26 horas semanais"],["566/2025","Realização de concurso público municipal"],["583/2025","Equivalência de vencimento-base para merendeiras, zeladores e vigias da educação"],["846/2025","Ponto pelo celular para os agentes comunitários de saúde"],["153/2026","Auxiliares de magistério reconhecidas no grupo do magistério público"],["187/2026","Reforma do prédio do Serviço de Convivência (São Félix)"]]},DOC={"737/2025":"37775.pdf","185/2025":"91845.pdf","218/2025":"62008.pdf","62/2026":"37349.pdf","210/2026":"99048.pdf","127/2026":"12955.pdf","674/2025":"87547.pdf","112/2026":"44865.pdf","368/2025":"29658.pdf","942/2025":"77078.pdf","200/2026":"25614.pdf","211/2025":"64280.pdf","223/2025":"82967.pdf","357/2025":"66258.pdf","374/2025":"53294.pdf","182/2026":"94883.pdf","397/2025":"64055.pdf","209/2025":"69272.pdf","841/2025":"59214.pdf","183/2025":"24477.pdf","186/2025":"97686.pdf","554/2025":"48139.pdf","842/2025":"50264.pdf","219/2025":"76407.pdf","220/2025":"57548.pdf","27/2025":"98658.pdf","188/2025":"37525.pdf","358/2025":"37662.pdf","120/2026":"14726.pdf","187/2026":"13402.pdf","987/2025":"87418.pdf","181/2026":"63832.pdf","190/2025":"87884.pdf","673/2025":"65871.pdf","191/2025":"87016.pdf","225/2025":"37276.pdf","410/2025":"76418.pdf","545/2025":"67551.pdf","184/2025":"22438.pdf","384/2025":"36676.pdf","407/2025":"25890.pdf","501/2025":"27610.pdf","505/2025":"22910.pdf","539/2025":"25925.pdf","566/2025":"41381.pdf","568/2025":"75754.pdf","583/2025":"67114.pdf","846/2025":"72530.pdf","51/2026":"98469.pdf","106/2026":"91873.pdf","140/2026":"12618.pdf","153/2026":"89825.pdf"};
 let G=L;
@@ -235,6 +303,51 @@ $('mb').onclick=()=>modo(0);$('ma').onclick=()=>modo(1);abre(sel);mostra();
 $('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
  location.href='mailto:franciscomessiasvereador@gmail.com?subject='+encodeURIComponent(d.get('assunto')+': '+d.get('bairro'))+'&body='+encodeURIComponent(d.get('msg')+'\n\n'+d.get('nome')+'\n'+d.get('bairro'));
  $('aviso').textContent='Seu e-mail foi aberto com a mensagem. Se não abriu, escreva para franciscomessiasvereador@gmail.com.'};
+
+(()=>{const H=document.querySelector('.hero'),R=document.documentElement,q=(s,e=H)=>e.querySelector(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* estreia: uma vez por visita */
+const vai=()=>H.classList.add('vai');let ja=calmo;try{ja=ja||sessionStorage.fm;sessionStorage.fm=1}catch(e){}
+if(ja)requestAnimationFrame(()=>requestAnimationFrame(vai));else{const s=document.createElement('div');s.className='est';s.setAttribute('aria-hidden','true');
+const t='<text class="x" x="500" y="240" textLength="960" lengthAdjust="spacingAndGlyphs">FRANCISCO</text><text class="z" x="500" y="475" textLength="800" lengthAdjust="spacingAndGlyphs">MESSIAS</text>';
+s.innerHTML='<svg viewBox="0 10 1000 480"><defs><clipPath id="cp"><rect class="pena" y="-20" width="1000" height="540"/></clipPath><clipPath id="cl"><circle class="luz" cy="250" r="800"/></clipPath></defs><g class="o" clip-path="url(#cp)">'+t+'</g><g class="c" clip-path="url(#cl)">'+t+'</g></svg>';
+document.body.append(s);let f=0;const fim=()=>{if(f++)return;vai();setTimeout(()=>s.remove(),950)};setTimeout(fim,1450);s.onclick=()=>{vai();s.remove()}}
+/* nome letra a letra */
+document.querySelectorAll('.cb .nome>span').forEach((s,k)=>{const t=[...s.textContent];s.innerHTML=t.map((c,i)=>'<span class="lt" style="--i:'+(k?t.length+2-i:i)+'"><span>'+c+'</span></span>').join('')});
+/* profundidade, luz e cursor */
+if(fino&&!calmo){const cv=q('.cv'),pt=q('.pt'),n1=H.querySelectorAll('.n1'),n2=H.querySelectorAll('.n2'),el=H.querySelectorAll('.ele'),larga=matchMedia('(min-width:1024px) and (min-aspect-ratio:5/4)');
+let px=0,py=0,dx=0,dy=0,mx=0,my=0,sx=0,sy=0,tx=0,ty=0,r=0,rt=0,on=0,pode=0,raf=0;setTimeout(()=>pode=1,ja?1800:3500);H.classList.add('tem');
+const T=(l,x,y)=>l.forEach(e=>e.style.transform='translate3d('+x+'px,'+y+'px,0)');
+const anda=()=>{raf=0;dx+=(px-dx)*.06;dy+=(py-dy)*.06;sx+=(mx-sx)*.2;sy+=(my-sy)*.2;tx+=(mx-tx)*.16;ty+=(my-ty)*.16;r+=(rt-r)*.12;
+if(larga.matches){T(n1,-6*dx,-3*dy);T(n2,-10*dx,-3*dy);T(el,14*dx,0);const c=cv.getBoundingClientRect(),h=H.getBoundingClientRect();cv.style.setProperty('--x',sx-(c.left-h.left)+'px');cv.style.setProperty('--y',sy-(c.top-h.top)+'px');cv.style.setProperty('--r',Math.max(0,r)+'px')}
+pt.children[0].style.transform=pt.children[1].style.transform='translate('+tx+'px,'+ty+'px)';pt.children[2].style.transform='translate('+mx+'px,'+my+'px)';
+if(on||r>.5||Math.abs(px-dx)>.002)raf=requestAnimationFrame(anda);else cv.style.setProperty('--r','0px')};
+const liga=()=>raf||(raf=requestAnimationFrame(anda));
+H.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const h=H.getBoundingClientRect();mx=e.clientX-h.left;my=e.clientY-h.top;px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1;if(!on){sx=tx=mx;sy=ty=my}on=1;
+const a=e.target.closest('.pal'),b=e.target.closest('a,button');rt=pode&&!b?140:0;pt.className='pt '+(a&&!pal.classList.contains('ab')?'ler':b?'link':'');pt.style.opacity=1;liga()},{passive:true});
+H.addEventListener('pointerleave',()=>{on=0;px=py=0;rt=0;pt.style.opacity=0;liga()})}
+/* só anda quando a abertura está na tela */
+let na=true;new IntersectionObserver(([e])=>na=e.isIntersecting).observe(H);const vivo=()=>na&&!document.hidden;
+const espera=ms=>new Promise(ok=>{let f=0;const t=()=>{if(vivo())f+=50;f>=ms?ok():setTimeout(t,50)};setTimeout(t,Math.min(50,ms))});
+/* livro */
+const pal=q('.pal'),modelo=[...H.querySelectorAll('template')],leg=q('.leg');let li=0,sobre=0,desde=0,troca=0;
+const poe=(i,entra)=>{const v=modelo[i].content.firstElementChild.cloneNode(true),d=modelo[i].dataset;if(entra)v.style.transform='translateX(100%)';q('.cena').append(v);leg.children[0].textContent=d.rot;leg.children[1].textContent=d.tema;leg.children[2].href=d.vai;leg.children[2].setAttribute('aria-label','Ir para: '+d.nome);pal.setAttribute('aria-label','Abrir o livro '+d.nome);return v};
+let at=q('.vaga');const passa=()=>{if(troca)return;troca=1;li=(li+1)%modelo.length;const v=poe(li,1),a=at;at=v;v.getBoundingClientRect();v.style.transform='';a.style.transform='translateX(-100%)';desde=0;setTimeout(()=>{a.remove();troca=0},calmo?0:920)};
+const abre=()=>{const a=pal.classList.toggle('ab');pal.setAttribute('aria-expanded',a);q('.dizer').textContent=a?q('.vs',at).innerText+'. '+q('.pg',at).innerText:'';if(!a)setTimeout(passa,calmo?0:620);const l=q('.lv',at);l.style.removeProperty('--ry');l.style.removeProperty('--rx')};
+pal.onclick=abre;pal.onpointerenter=()=>sobre=1;pal.onpointerleave=()=>{sobre=0;const l=q('.lv',at);l.style.removeProperty('--ry');l.style.removeProperty('--rx')};
+pal.onpointermove=e=>{if(!fino||calmo||pal.classList.contains('ab'))return;const b=pal.getBoundingClientRect(),l=q('.lv',at);l.style.setProperty('--ry',-24+((e.clientX-b.left)/b.width*2-1)*14+'deg');l.style.setProperty('--rx',6-((e.clientY-b.top)/b.height*2-1)*7+'deg')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pal.classList.contains('ab'))abre()});
+if(!calmo)setInterval(()=>{if(vivo()&&!sobre&&!pal.classList.contains('ab')&&!pal.matches(':focus-visible')){desde+=250;if(desde>=4200)passa()}},250);
+/* carta: pedidos reais, digitados, carimbados e enviados */
+const CA=[["São Félix","27/2025"],["Lagoa Verde","211/2025"],["Petrolina","554/2025"],["Vila Independência","673/2025"],["Riacho do Meio","219/2025"]].map(([b,n])=>[b,n,L[b].find(x=>x[0]===n)[1]+'.']);
+const cin=q('.cin'),est='<svg viewBox="0 0 24 24"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg>';
+const folha=(i,cheia)=>{const [b,n,t]=CA[i];cin.innerHTML='<div class="fol"><p class="rt"></p><span class="car">Pedido<br>oficial</span><p class="sd">À Prefeitura de Imperatriz,</p><p class="tx1"></p><p class="mt"></p></div>';q('.rt').textContent='Pedido para '+b;q('.mt').textContent='Indicação nº '+n+', registrada na Câmara';if(cheia){q('.tx1').textContent=t;q('.car').classList.add('ok')}return q('.fol')};
+if(calmo)folha(0,1);else(async()=>{for(let i=0;;i=(i+1)%CA.length){const f=folha(i);f.classList.add('sai');f.getBoundingClientRect();f.classList.remove('sai');if(!H.classList.contains('dg')){H.classList.add('dg');await espera(ja?900:2600)}
+const t=CA[i][2],x=q('.tx1');for(let k=1;k<=t.length;k++){x.textContent=t.slice(0,k);const c=document.createElement('span');c.className='cur';x.append(c);await espera(/[,.]/.test(t[k-1])?320:55)}
+x.textContent=t;q('.car').classList.add('ok');await espera(1800);q('.car').classList.add('ap');await espera(750);f.classList.add('sai');await espera(600);
+cin.innerHTML='<div class="env"><p class="rt">Enviado à Prefeitura</p><span class="ev"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="f"></span><span class="s">'+est+'</span><span class="k">Câmara<br>'+CA[i][1].split('/')[1]+'</span></span></div>';await espera(4600);q('.env').classList.add('sai');await espera(800)}})();
+/* partes da página sobem ao aparecer */
+const ob=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('viu');ob.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.sobe').forEach(e=>ob.observe(e));
+})();
 </script>
 </body>
 </html>
